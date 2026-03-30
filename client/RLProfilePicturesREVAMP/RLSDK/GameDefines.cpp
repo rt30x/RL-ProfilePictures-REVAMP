@@ -2,10 +2,13 @@
 
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 20 (v2.59) 10/14/2025 05:30PM
-# Generated with the CodeRedGenerator v1.1.5
+# Rocket League SDK (RLSDK) Season 22 (v2.67)
+# Generated with CodeRedGenerator v1.1.5 on 03/23/2026 06:35PM
 # ========================================================================================= #
 # File: GameDefines.cpp
+# ========================================================================================= #
+# Psyonix Build ID: 260316.80791.512269
+# Build Date: Mar 16 2026 23:04:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/CodeRedModding/CodeRed-Generator, discord.gg/d5ahhQmJbJ
@@ -19,6 +22,8 @@
 # ========================================================================================= #
 */
 
+char** BuildDate{};
+wchar_t** GPsyonixBuildID{};
 GMallocWrapper GMalloc{};
 class TArray<class FNameEntry*>* GNames{};
 class TArray<class UObject*>* GObjects{};

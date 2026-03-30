@@ -7,6 +7,7 @@ class Settings(BaseSettings):
     # API Keys
     steam_api_key: Optional[str] = None
     psn_npsso_token: Optional[str] = None
+    xbl_io_api_key: Optional[str] = None
     
     # Admin settings
     admin_secret: str = "change_this_secret_key"

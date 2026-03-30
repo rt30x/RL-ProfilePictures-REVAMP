@@ -1,9 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 20 (v2.59) 10/14/2025 05:30PM
-# Generated with the CodeRedGenerator v1.1.5
+# Rocket League SDK (RLSDK) Season 22 (v2.67)
+# Generated with CodeRedGenerator v1.1.5 on 03/23/2026 06:35PM
 # ========================================================================================= #
 # File: ProjectX_parameters.hpp
+# ========================================================================================= #
+# Psyonix Build ID: 260316.80791.512269
+# Build Date: Mar 16 2026 23:04:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/CodeRedModding/CodeRed-Generator, discord.gg/d5ahhQmJbJ
@@ -230,7 +233,8 @@ struct UExplosionHitHandler_X_eventProcessHit_Params
 	class AActor*                                      Victim;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	struct FVector                                     HitLocation;                                      // 0x0008 (0x000C) [0x0000000000000080] (CPF_Parm)    
 	struct FContactInformation                         ContactInfo;                                      // 0x0014 (0x001C) [0x0000000000000182] (CPF_Const | CPF_Parm | CPF_OutParm)
-	float                                              DamageScale;                                      // 0x0030 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	float                                              DeltaTime;                                        // 0x0030 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	float                                              DamageScale;                                      // 0x0034 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 };
 
 // Function ProjectX.MICParamDispenserComponent_X.__MICParamDispenserComponent_X__Attached_0x1
@@ -1489,14 +1493,6 @@ struct APlayerController_X_execClientSetSeasonReward_Params
 	struct FPlayerSeasonRewardProgress                 Reward;                                           // 0x0000 (0x0050) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
-// Function ProjectX.PlayerController_X.ServerUpdateCustomMatchSettings
-// [0x002200C2] 
-struct APlayerController_X_execServerUpdateCustomMatchSettings_Params
-{
-	struct FCustomMatchSettings                        Settings;                                         // 0x0000 (0x0088) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// class UOnlineGameDedicatedServer_X*             DedicatedServer;                                  // 0x0088 (0x0008) [0x0000000000000000]               
-};
-
 // Function ProjectX.PlayerController_X.ServerSetParty
 // [0x002200C3] 
 struct APlayerController_X_execServerSetParty_Params
@@ -2027,6 +2023,13 @@ struct UCompression_X_execCompress_Params
 	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function ProjectX.ControlPreset_X.GetDefaultPresetName
+// [0x00022003] 
+struct UControlPreset_X_execGetDefaultPresetName_Params
+{
+	class FName                                        ReturnValue;                                      // 0x0000 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function ProjectX.ControlPreset_X.GetGamepadBindings
 // [0x00020401] 
 struct UControlPreset_X_execGetGamepadBindings_Params
@@ -2315,7 +2318,7 @@ struct UEOSMetrics_X_exec__EOSMetrics_X__Init_0x2_Params
 struct UEOSMetrics_X_execGetUserIdNative_Params
 {
 	struct FUniqueNetId                                LocalId;                                          // 0x0000 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      EpicId;                                           // 0x0048 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0048 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      ReturnValue;                                      // 0x0058 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
@@ -2351,7 +2354,7 @@ struct UEOSMetrics_X_execGetUploadType_Params
 struct UEOSMetrics_X_execGetUserId_Params
 {
 	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0001000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-	// class FString                                   EpicId;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   EpicID;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EOSMetrics_X.GetURL
@@ -3270,15 +3273,6 @@ struct UOnlinePlayer_X_execEventLoginComplete_Params
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function ProjectX.EpicFriendsPlugin_X.__EpicFriendsPlugin_X__bLock_0x1
-// [0x40040003] 
-struct UEpicFriendsPlugin_X_exec__EpicFriendsPlugin_X__bLock_0x1_Params
-{
-	class UEOS_ManageBlockListResponse*                R;                                                // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
-	class UError*                                      E;                                                // 0x0008 (0x0008) [0x0000400000000080] (CPF_Parm)    
-	int32_t                                            ResponseCode;                                     // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
-};
-
 // Function ProjectX.EpicFriendsPlugin_X.__EpicFriendsPlugin_X__Unblock_0x1
 // [0x40040003] 
 struct UEpicFriendsPlugin_X_exec__EpicFriendsPlugin_X__Unblock_0x1_Params
@@ -3384,12 +3378,16 @@ struct UEpicFriendsPlugin_X_execUnblock_Params
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.bLock
-// [0x00020003] 
+// [0x00820003] 
 struct UEpicFriendsPlugin_X_execbLock_Params
 {
 	struct FUniqueNetId                                UserId;                                           // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	bool                                               ReturnValue : 1;                                  // 0x0048 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class FString                                   URL;                                              // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<struct FHTTPRequestCapturedParam>  ArrayInitializer_0x1;                             // 0x0060 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FHTTPRequestCapturedParam                StructInitializer_0x2;                            // 0x0070 (0x0020) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FHTTPRequestCapturedParam                StructInitializer_0x3;                            // 0x0090 (0x0020) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class U__EpicFriendsPlugin_X__bLock_0x1*        _0x1;                                             // 0x00B0 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.RejectFriendRequest
@@ -3469,88 +3467,107 @@ struct UEpicFriendsPlugin_X_execAddFriendCallback_Params
 	class UError*                                      Error;                                            // 0x0018 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function ProjectX.EpicFriendsPlugin_X.HandleAccountSummaryResponse
+// Function ProjectX.EpicFriendsPlugin_X.GetParamValueFrom
 // [0x00020401] 
+struct UEpicFriendsPlugin_X_execGetParamValueFrom_Params
+{
+	class FString                                      ParamName;                                        // 0x0000 (0x0010) [0x0000000000400082] (CPF_Const | CPF_Parm | CPF_NeedCtorLink)
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      ReturnValue;                                      // 0x0020 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.EpicFriendsPlugin_X.HandleAccountSummaryResponse
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleAccountSummaryResponse_Params
 {
 	class UEOS_AccountSummaryResponse*                 Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleGetOutgoingInvitesResponse
-// [0x00020401] 
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleGetOutgoingInvitesResponse_Params
 {
 	class UEOS_GetAccountsResponse*                    Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleGetIncomingInvitesResponse
-// [0x00020401] 
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleGetIncomingInvitesResponse_Params
 {
 	class UEOS_GetAccountsResponse*                    Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleGetBlockListResponse
-// [0x00020401] 
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleGetBlockListResponse_Params
 {
 	class UEOS_GetAccountsResponse*                    Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleUnblockPlayerResponse
-// [0x00020401] 
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleUnblockPlayerResponse_Params
 {
 	class UEOS_ManageBlockListResponse*                Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleBlockPlayerResponse
-// [0x00020401] 
+// [0x00024401] 
 struct UEpicFriendsPlugin_X_execHandleBlockPlayerResponse_Params
 {
 	class UEOS_ManageBlockListResponse*                Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class UError*                                      Error;                                            // 0x0008 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleRejectFriendRequestResponse
-// [0x00420401] 
+// [0x00424401] 
 struct UEpicFriendsPlugin_X_execHandleRejectFriendRequestResponse_Params
 {
 	class UEOS_ManageFriendsListResponse*              Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class FString                                      FriendId;                                         // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class UError*                                      Error;                                            // 0x0018 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0020 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleAcceptFriendRequestResponse
-// [0x00420401] 
+// [0x00424401] 
 struct UEpicFriendsPlugin_X_execHandleAcceptFriendRequestResponse_Params
 {
 	class UEOS_ManageFriendsListResponse*              Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class FString                                      FriendId;                                         // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class UError*                                      Error;                                            // 0x0018 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0020 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleRemoveFriendResponse
-// [0x00420401] 
+// [0x00424401] 
 struct UEpicFriendsPlugin_X_execHandleRemoveFriendResponse_Params
 {
 	class UEOS_ManageFriendsListResponse*              Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class FString                                      FriendId;                                         // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class UError*                                      Error;                                            // 0x0018 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0020 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HandleAddFriendResponse
-// [0x00420401] 
+// [0x00424401] 
 struct UEpicFriendsPlugin_X_execHandleAddFriendResponse_Params
 {
 	class UEOS_ManageFriendsListResponse*              Response;                                         // 0x0000 (0x0008) [0x0000000000000082] (CPF_Const | CPF_Parm)
 	class FString                                      FriendId;                                         // 0x0008 (0x0010) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	class UError*                                      Error;                                            // 0x0018 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	class TArray<struct FHTTPRequestCapturedParam>     CapturedParams;                                   // 0x0020 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.EpicFriendsPlugin_X.HTTPRequestCallback
@@ -3667,9 +3684,17 @@ struct UOnlinePlayerAuthentication_X_execRequiresAuthTicket_Params
 };
 
 // Function ProjectX.OnlinePlayerAuthentication_X.ReLogin
-// [0x00020003] 
+// [0x00024003] 
 struct UOnlinePlayerAuthentication_X_execReLogin_Params
 {
+	uint32_t                                           bCleanUpConsecutiveAuthFailures : 1;              // 0x0000 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+};
+
+// Function ProjectX.OnlinePlayerAuthentication_X.ReconnectAndReLogin
+// [0x00020003] 
+struct UOnlinePlayerAuthentication_X_execReconnectAndReLogin_Params
+{
+	// class UOnlineSubsystem*                         Subsystem;                                        // 0x0000 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlinePlayerAuthentication_X.Logout
@@ -3686,9 +3711,10 @@ struct UOnlinePlayerAuthentication_X_execSetAuthLoginError_Params
 };
 
 // Function ProjectX.OnlinePlayerAuthentication_X.UpdateLoginState
-// [0x00080002] 
+// [0x00084002] 
 struct UOnlinePlayerAuthentication_X_execUpdateLoginState_Params
 {
+	uint32_t                                           instance : 1;                                     // 0x0000 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
 };
 
 // Function ProjectX.OnlinePlayerAuthentication_X.GetAuthLoginError
@@ -4158,7 +4184,7 @@ struct UEpicLogin_X_execRequiresEpicAuthTicket_Params
 };
 
 // Function ProjectX.EpicLogin_X.IsLoggedIn
-// [0x00020003] 
+// [0x00020002] 
 struct UEpicLogin_X_execIsLoggedIn_Params
 {
 	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
@@ -6315,6 +6341,15 @@ struct ULinkedAccountMap_X_execAllValues_Params
 	int32_t                                            MaxValues;                                        // 0x004C (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
 };
 
+// Function ProjectX.LinkedAccountMap_X.PrintValues
+// [0x00820003] 
+struct ULinkedAccountMap_X_execPrintValues_Params
+{
+	class FString                                      ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// class FString                                   Result;                                           // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FUniqueNetId                             UniqueId;                                         // 0x0020 (0x0048) [0x0010000000400000] (CPF_NeedCtorLink)
+};
+
 // Function ProjectX.LocalCache_X.Delete
 // [0x00020401] 
 struct ULocalCache_X_execDelete_Params
@@ -7898,11 +7933,12 @@ struct UPsyNetConnection_X_execClearAuthDisabledError_Params
 };
 
 // Function ProjectX.PsyNetConnection_X.SetAuthDisabledError
-// [0x00040003] 
+// [0x00044003] 
 struct UPsyNetConnection_X_execSetAuthDisabledError_Params
 {
 	class UError*                                      Error;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	// float                                           RetryDelay;                                       // 0x0008 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bIgnoreRetryCooldown : 1;                         // 0x0008 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	// float                                           RetryDelay;                                       // 0x000C (0x0004) [0x0000000000000000]               
 };
 
 // Function ProjectX.PsyNetConnection_X.ConditionalSetAuthRetryDelay
@@ -7948,10 +7984,17 @@ struct UPsyNetConnection_X_eventAddDisabledError_Params
 };
 
 // Function ProjectX.PsyNetConnection_X.RemoveDisabledError
-// [0x00020003] 
+// [0x00024003] 
 struct UPsyNetConnection_X_execRemoveDisabledError_Params
 {
 	class UError*                                      Error;                                            // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bCleanUpConsecutiveAuthFailures : 1;              // 0x0008 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+};
+
+// Function ProjectX.PsyNetConnection_X.ResetTimersAndFailureCount
+// [0x00020003] 
+struct UPsyNetConnection_X_execResetTimersAndFailureCount_Params
+{
 };
 
 // Function ProjectX.PsyNetConnection_X.Flush
@@ -8668,6 +8711,12 @@ struct UPsyNetStaticData_X_execSync_Params
 // Function ProjectX.PsyNetStaticData_X.ForceFullBlockingSync
 // [0x00020003] 
 struct UPsyNetStaticData_X_execForceFullBlockingSync_Params
+{
+};
+
+// Function ProjectX.PsyNetStaticData_X.ForceWebDataResync
+// [0x00020003] 
+struct UPsyNetStaticData_X_execForceWebDataResync_Params
 {
 };
 
@@ -9462,6 +9511,13 @@ struct UOnlineGame_Base_X_execEventInternetConnectionChanged_Params
 	uint32_t                                           bConnected : 1;                                   // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
+// Function ProjectX.OnlineGame_X.__OnlineGame_X__OnInit_0x1
+// [0x40040003] 
+struct UOnlineGame_X_exec__OnlineGame_X__OnInit_0x1_Params
+{
+	class ULegalConfig_X*                              LegalConfig;                                      // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+};
+
 // Function ProjectX.OnlineGame_X.PrintDebugInfo
 // [0x400020102] 
 struct UOnlineGame_X_execPrintDebugInfo_Params
@@ -9800,6 +9856,41 @@ struct UOnlineGameDedicatedServer_X_execPrintDebugInfo_Params
 	class UDebugDrawer*                                Drawer;                                           // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function ProjectX.OnlineGameDedicatedServer_X.TryEnableDDosPrevention
+// [0x00084003] 
+struct UOnlineGameDedicatedServer_X_execTryEnableDDosPrevention_Params
+{
+	class TArray<class FString>                        ConnectionIPs;                                    // 0x0000 (0x0010) [0x0001000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.TryDisableDDosPrevention
+// [0x00084003] 
+struct UOnlineGameDedicatedServer_X_execTryDisableDDosPrevention_Params
+{
+	uint32_t                                           bCheckNetDriverStatus : 1;                        // 0x0000 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.DDosPreventionEnabled
+// [0x00080003] 
+struct UOnlineGameDedicatedServer_X_execDDosPreventionEnabled_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.DDosPreventionTriggered
+// [0x00080003] 
+struct UOnlineGameDedicatedServer_X_execDDosPreventionTriggered_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.ShouldStartMatchWithFirewall
+// [0x00080003] 
+struct UOnlineGameDedicatedServer_X_execShouldStartMatchWithFirewall_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
 // Function ProjectX.OnlineGameDedicatedServer_X.WaitForLogAttackDetected
 // [0x00040001] 
 struct UOnlineGameDedicatedServer_X_execWaitForLogAttackDetected_Params
@@ -9823,6 +9914,20 @@ struct UOnlineGameDedicatedServer_X_execClearDDoSAttackEvent_Params
 // [0x00080401] 
 struct UOnlineGameDedicatedServer_X_execSubscribeToDDoSAttackEvent_Params
 {
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.IsNetDriverUnderAttack
+// [0x00020401] 
+struct UOnlineGameDedicatedServer_X_execIsNetDriverUnderAttack_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.OnlineGameDedicatedServer_X.GetNetDriverStableConnections
+// [0x00020401] 
+struct UOnlineGameDedicatedServer_X_execGetNetDriverStableConnections_Params
+{
+	class TArray<class FString>                        ReturnValue;                                      // 0x0000 (0x0010) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameDedicatedServer_X.SendRecordMatchRPC
@@ -10635,20 +10740,27 @@ struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__OnInit_0x1_Para
 	class UObject*                                     Message;                                          // 0x0010 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
-// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1
 // [0x40040003] 
-struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2_Params
+struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1_Params
 {
-	struct FMigrationReservationData                   P;                                                // 0x0000 (0x00E0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x00E0 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	struct FMigrationReservationData                   P;                                                // 0x0000 (0x0108) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0108 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__HandlePsyNetBeaconReservation_0x2
+// [0x40040003] 
+struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__HandlePsyNetBeaconReservation_0x2_Params
+{
+	struct FPsyNetBeaconPlayerReservation              P;                                                // 0x0000 (0x00B8) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__HandlePsyNetBeaconReservation_0x1
 // [0x40040003] 
 struct UOnlineGameReservations_X_exec__OnlineGameReservations_X__HandlePsyNetBeaconReservation_0x1_Params
 {
-	struct FPsyNetBeaconPlayerReservation              P;                                                // 0x0000 (0x0060) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FUniqueNetId                                ReturnValue;                                      // 0x0060 (0x0048) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	struct FPsyNetBeaconPlayerReservation              P;                                                // 0x0000 (0x00B8) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                ReturnValue;                                      // 0x00B8 (0x0048) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameReservations_X.__OnlineGameReservations_X__SyncClubDetails_0x3
@@ -11023,10 +11135,11 @@ struct UOnlineGameReservations_X_execCloseConnection_Params
 };
 
 // Function ProjectX.OnlineGameReservations_X.RemoveReservationIndex
-// [0x00080002] 
+// [0x00084002] 
 struct UOnlineGameReservations_X_execRemoveReservationIndex_Params
 {
 	int32_t                                            Index;                                            // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint32_t                                           bAllowRankedReconnect : 1;                        // 0x0004 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
 };
 
 // Function ProjectX.OnlineGameReservations_X.AddSpecialReservation
@@ -11049,11 +11162,12 @@ struct UOnlineGameReservations_X_execHandleTeamChanged_Params
 };
 
 // Function ProjectX.OnlineGameReservations_X.RemoveReservation
-// [0x00020003] 
+// [0x00024003] 
 struct UOnlineGameReservations_X_execRemoveReservation_Params
 {
 	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// int32_t                                         PlayerIdx;                                        // 0x0048 (0x0004) [0x0000000000000000]               
+	uint32_t                                           bAllowRankedReconnect : 1;                        // 0x0048 (0x0004) [0x0000000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	// int32_t                                         PlayerIdx;                                        // 0x004C (0x0004) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGameReservations_X.PlayerLoggedOut
@@ -11378,6 +11492,14 @@ struct UOnlineGameReservations_X_execInitialReservationTimeout_Params
 {
 };
 
+// Function ProjectX.OnlineGameReservations_X.HandleMapNotFound
+// [0x00080003] 
+struct UOnlineGameReservations_X_execHandleMapNotFound_Params
+{
+	class FString                                      MapName;                                          // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   MapFailedMessage;                                 // 0x0010 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
 // Function ProjectX.OnlineGameReservations_X.NotAllPlayersJoined
 // [0x00080003] 
 struct UOnlineGameReservations_X_execNotAllPlayersJoined_Params
@@ -11653,11 +11775,11 @@ struct UOnlineGameReservations_X_execHandlePsyNetBeaconReservation_Params
 	// float                                           TimeoutTime;                                      // 0x0060 (0x0004) [0x0000000000000000]               
 	// struct FServerReservationData                   ReservationData;                                  // 0x0068 (0x0070) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FServerReservationData                   StructInitializer_0x1;                            // 0x00D8 (0x0070) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
-	// struct FPsyNetBeaconPlayerReservation           Player;                                           // 0x0148 (0x0060) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x2;                              // 0x01A8 (0x0004) [0x0000000000000000]               
-	// struct FUniqueNetId                             ReservationPlayerID;                              // 0x01B0 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class UIReservationConnection_X*                Connection;                                       // 0x01F8 (0x0010) [0x0000000000000000]               
-	// class UObject*                                  Message;                                          // 0x0208 (0x0008) [0x0000000000000000]               
+	// struct FPsyNetBeaconPlayerReservation           Player;                                           // 0x0148 (0x00B8) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x2;                              // 0x0200 (0x0004) [0x0000000000000000]               
+	// struct FUniqueNetId                             ReservationPlayerID;                              // 0x0208 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UIReservationConnection_X*                Connection;                                       // 0x0250 (0x0010) [0x0000000000000000]               
+	// class UObject*                                  Message;                                          // 0x0260 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGameReservations_X.NotifyMigrationStarted
@@ -11670,13 +11792,18 @@ struct UOnlineGameReservations_X_execNotifyMigrationStarted_Params
 };
 
 // Function ProjectX.OnlineGameReservations_X.SetPlayersWithMigrationData
-// [0x00020003] 
+// [0x00820003] 
 struct UOnlineGameReservations_X_execSetPlayersWithMigrationData_Params
 {
 	class TArray<struct FMigrationReservationData>     MigratedPlayers;                                  // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// int32_t                                         Index;                                            // 0x0010 (0x0004) [0x0000000000000000]               
-	// class U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1* _0x1;                                             // 0x0018 (0x0008) [0x0000000000000000]               
-	// class TArray<struct FMigrationReservationData>  FilterLocal_0x2;                                  // 0x0020 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class TArray<struct FReservationData>           CurrentPlayers;                                   // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<int32_t>                           ClubIDs;                                          // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FMigrationReservationData                ResData;                                          // 0x0038 (0x0108) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0140 (0x0004) [0x0000000000000000]               
+	// struct FReservationData                         StructInitializer_0x1;                            // 0x0148 (0x0110) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class TArray<struct FMigrationReservationData>  FilterLocal_0x2;                                  // 0x0258 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// class U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2* _0x3;                                             // 0x0268 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGameReservations_X.GetMigrationReservationData
@@ -13069,6 +13196,7 @@ struct UPrivilegeCheck_X_execStart_Params
 struct UPrivilegeCheck_X_execInit_Params
 {
 	int32_t                                            ControllerId;                                     // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	int32_t                                            InPlaylistID;                                     // 0x0004 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	// class ULocalPlayer*                             Player;                                           // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
@@ -13808,7 +13936,7 @@ struct UBlockStatusReporter_X_exec__BlockStatusReporter_X__Construct_0x1_Params
 // [0x00440003] 
 struct UBlockStatusReporter_X_execTriggerPlayerCallback_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class TArray<struct FOnlineFriend>                 BlockedPlayersArray;                              // 0x0028 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	// uint32_t                                        bBlocked : 1;                                     // 0x0038 (0x0004) [0x0000000000000000] [0x00000001] 
@@ -13875,7 +14003,7 @@ struct UBlockStatusReporter_X_execListenForBlockListDownloaded_Params
 // [0x00820003] 
 struct UBlockStatusReporter_X_execListenForPlayerBlockStatusDownloaded_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// class TArray<struct FOnlineFriend>              BlockedPlayersArray;                              // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FPlayerBlockListenData                   StructInitializer_0x1;                            // 0x0038 (0x0028) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
@@ -13891,7 +14019,7 @@ struct UBlockStatusReporter_X_eventConstruct_Params
 // [0x00120001] 
 struct UBlockStatusReporter_X_execEventPlayerStatusDownloaded_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	uint32_t                                           bBlocked : 1;                                     // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
@@ -14003,9 +14131,9 @@ struct U__CrossplayConfig_X__GetDisabledCrossplayGroup_0x1_exec__CrossplayConfig
 	bool                                               ReturnValue : 1;                                  // 0x0010 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
-// Function ProjectX.__EOSHelpers_X__RequestEASAuth_0x1.__EOSHelpers_X__RequestEASAuth_0x1
+// Function ProjectX.__EOSHelpers_X__RequestEOSToken_0x1.__EOSHelpers_X__RequestEOSToken_0x1
 // [0x00020003] 
-struct U__EOSHelpers_X__RequestEASAuth_0x1_exec__EOSHelpers_X__RequestEASAuth_0x1_Params
+struct U__EOSHelpers_X__RequestEOSToken_0x1_exec__EOSHelpers_X__RequestEOSToken_0x1_Params
 {
 	class UWebRequest_X*                               Response;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 	// class FString                                   ResponseAsJSON;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
@@ -14037,9 +14165,9 @@ struct UEOSHelpers_X_execSendHTTPRequestSelectAuth_Params
 	// class U__EOSHelpers_X__SendHTTPRequestSelectAuth_0x1* _0x1;                                             // 0x00E8 (0x0008) [0x0000000000000000]               
 };
 
-// Function ProjectX.EOSHelpers_X.SendHTTPRequestEASAuth
-// [0x00026003] 
-struct UEOSHelpers_X_execSendHTTPRequestEASAuth_Params
+// Function ProjectX.EOSHelpers_X.SendHTTPRequestEOSToken
+// [0x00826003] 
+struct UEOSHelpers_X_execSendHTTPRequestEOSToken_Params
 {
 	class FString                                      Verb;                                             // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      URL;                                              // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
@@ -14052,24 +14180,38 @@ struct UEOSHelpers_X_execSendHTTPRequestEASAuth_Params
 	int32_t                                            LocalPlayerNum;                                   // 0x0068 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	uint8_t                                          padding1[4];                                      // 0x006C (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
 	class FString                                      BodyJson;                                         // 0x0070 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
-	// class FString                                   AuthURL;                                          // 0x0080 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   ClientID;                                         // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   ClientSecret;                                     // 0x00A0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class FString                                   ClientCredentials;                                // 0x00B0 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-	// class U__EOSHelpers_X__SendHTTPRequestEASAuth_0x1* _0x1;                                             // 0x00C0 (0x0008) [0x0000000000000000]               
+	// uint8_t                                         LoginStatus;                                      // 0x0080 (0x0001) [0x0000000000000000]               
+	// struct FUniqueNetId                             PlayerNetId;                                      // 0x0088 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// uint32_t                                        bInvalidEpicAccountId : 1;                        // 0x00D0 (0x0004) [0x0000000000000000] [0x00000001] 
+	// class U__EOSHelpers_X__SendHTTPRequestEOSToken_0x2* _0x1;                                             // 0x00D8 (0x0008) [0x0000000000000000]               
 };
 
-// Function ProjectX.EOSHelpers_X.RequestEASAuth
+// Function ProjectX.EOSHelpers_X.RequestClientAuthToken
 // [0x00022003] 
-struct UEOSHelpers_X_execRequestEASAuth_Params
+struct UEOSHelpers_X_execRequestClientAuthToken_Params
+{
+	struct FScriptDelegate                             Callback;                                         // 0x0000 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   AuthURL;                                          // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UOnlineSubsystem*                         EOS;                                              // 0x0028 (0x0008) [0x0000000000000000]               
+	// class FString                                   ClientID;                                         // 0x0030 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   ClientSecret;                                     // 0x0040 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   ClientCredentials;                                // 0x0050 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UWebRequest_X*                            Request;                                          // 0x0060 (0x0008) [0x0000000000000000]               
+	// class U__EOSHelpers_X__RequestClientAuthToken_0x1* _0x1;                                             // 0x0068 (0x0008) [0x0000000000000000]               
+};
+
+// Function ProjectX.EOSHelpers_X.RequestEOSToken
+// [0x00022003] 
+struct UEOSHelpers_X_execRequestEOSToken_Params
 {
 	class FString                                      URL;                                              // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      ClientCredentials;                                // 0x0010 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      ClientID;                                         // 0x0020 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class FString                                      ClientSecret;                                     // 0x0030 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FScriptDelegate                             Callback;                                         // 0x0040 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// class UWebRequest_X*                            Request;                                          // 0x0058 (0x0008) [0x0000000000000000]               
-	// class U__EOSHelpers_X__RequestEASAuth_0x1*      _0x1;                                             // 0x0060 (0x0008) [0x0000000000000000]               
+	class FString                                      EASAuthToken;                                     // 0x0020 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FScriptDelegate                             Callback;                                         // 0x0030 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class UWebRequest_X*                            Request;                                          // 0x0048 (0x0008) [0x0000000000000000]               
+	// class UEpicConfig_X*                            EpicConfig;                                       // 0x0050 (0x0008) [0x0000000000000000]               
+	// class FString                                   ContentString;                                    // 0x0058 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class U__EOSHelpers_X__RequestEOSToken_0x1*     _0x1;                                             // 0x0068 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.EOSHelpers_X.SendHTTPRequest
@@ -14102,6 +14244,16 @@ struct UEOSHelpers_X_execConvertErrorFunction_Params
 	class UError*                                      ReturnValue;                                      // 0x0008 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function ProjectX.EOSHelpers_X.EventAccessTokenReceived
+// [0x00120001] 
+struct UEOSHelpers_X_execEventAccessTokenReceived_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      AccessToken;                                      // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	int32_t                                            ExpiresSeconds;                                   // 0x0018 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function ProjectX.EOSHelpers_X.HTTPRequestCallback
 // [0x00124001] 
 struct UEOSHelpers_X_execHTTPRequestCallback_Params
@@ -14121,14 +14273,50 @@ struct U__EOSHelpers_X__SendHTTPRequest_0x1_exec__EOSHelpers_X__SendHTTPRequest_
 	// uint32_t                                        bInvalidAuthToken : 1;                            // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
-// Function ProjectX.__EOSHelpers_X__SendHTTPRequestEASAuth_0x1.__EOSHelpers_X__SendHTTPRequestEASAuth_0x1
-// [0x00020003] 
-struct U__EOSHelpers_X__SendHTTPRequestEASAuth_0x1_exec__EOSHelpers_X__SendHTTPRequestEASAuth_0x1_Params
+// Function ProjectX.__EOSHelpers_X__SendHTTPRequestEOSToken_0x2.____EOSHelpers_X__SendHTTPRequestEOSToken_0x2____EOSHelpers_X__SendHTTPRequestEOSToken_0x1_0x1
+// [0x40040003] 
+struct U__EOSHelpers_X__SendHTTPRequestEOSToken_0x2_exec____EOSHelpers_X__SendHTTPRequestEOSToken_0x2____EOSHelpers_X__SendHTTPRequestEOSToken_0x1_0x1_Params
 {
 	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
 	class FString                                      EASAuthTicket;                                    // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// uint32_t                                        bInvalidAuthToken : 1;                            // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function ProjectX.__EOSHelpers_X__SendHTTPRequestEOSToken_0x2.__EOSHelpers_X__SendHTTPRequestEOSToken_0x1
+// [0x00020003] 
+struct U__EOSHelpers_X__SendHTTPRequestEOSToken_0x2_exec__EOSHelpers_X__SendHTTPRequestEOSToken_0x1_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      EOSAuthTicket;                                    // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// class FString                                   AuthURL;                                          // 0x0018 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class FString                                   ClientCredentials;                                // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.__EOSHelpers_X__SendHTTPRequestEOSToken_0x2.__EOSHelpers_X__SendHTTPRequestEOSToken_0x2
+// [0x00020003] 
+struct U__EOSHelpers_X__SendHTTPRequestEOSToken_0x2_exec__EOSHelpers_X__SendHTTPRequestEOSToken_0x2_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      EASAuthTicket;                                    // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// uint32_t                                        bInvalidAuthToken : 1;                            // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function ProjectX.EpicConfig_X.GetChatPermissionLevel
+// [0x00020003] 
+struct UEpicConfig_X_execGetChatPermissionLevel_Params
+{
+	class FString                                      PermissionLabel;                                  // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	uint8_t                                            ReturnValue;                                      // 0x0010 (0x0001) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         PermissionIndex;                                  // 0x0014 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.EpicConfig_X.Apply
+// [0x400020002] 
+struct UEpicConfig_X_execApply_Params
+{
 };
 
 // Function ProjectX.__EOSHelpers_X__SendHTTPRequestSelectAuth_0x1.__EOSHelpers_X__SendHTTPRequestSelectAuth_0x1
@@ -14155,6 +14343,15 @@ struct U__EpicFriendsPlugin_X__AcceptFriendRequest_0x1_exec__EpicFriendsPlugin_X
 struct U__EpicFriendsPlugin_X__AddFriendWithCustomCallback_0x1_exec__EpicFriendsPlugin_X__AddFriendWithCustomCallback_0x1_Params
 {
 	class UEOS_ManageFriendsListResponse*              R;                                                // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
+	class UError*                                      E;                                                // 0x0008 (0x0008) [0x0000400000000080] (CPF_Parm)    
+	int32_t                                            ResponseCode;                                     // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function ProjectX.__EpicFriendsPlugin_X__bLock_0x1.__EpicFriendsPlugin_X__bLock_0x1
+// [0x20020003] 
+struct U__EpicFriendsPlugin_X__bLock_0x1_exec__EpicFriendsPlugin_X__bLock_0x1_Params
+{
+	class UEOS_ManageBlockListResponse*                R;                                                // 0x0000 (0x0008) [0x0000400000000080] (CPF_Parm)    
 	class UError*                                      E;                                                // 0x0008 (0x0008) [0x0000400000000080] (CPF_Parm)    
 	int32_t                                            ResponseCode;                                     // 0x0010 (0x0004) [0x0000000000000080] (CPF_Parm)    
 };
@@ -14189,21 +14386,6 @@ struct U__EpicFriendsPlugin_X__RemoveFriend_0x1_exec__EpicFriendsPlugin_X__Remov
 // Function ProjectX.__EpicLogin_X__HandleLoginChanged_0x1.__EpicLogin_X__HandleLoginChanged_0x1
 // [0x00020003] 
 struct U__EpicLogin_X__HandleLoginChanged_0x1_exec__EpicLogin_X__HandleLoginChanged_0x1_Params
-{
-};
-
-// Function ProjectX.EpicConfig_X.GetChatPermissionLevel
-// [0x00020003] 
-struct UEpicConfig_X_execGetChatPermissionLevel_Params
-{
-	class FString                                      PermissionLabel;                                  // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	uint8_t                                            ReturnValue;                                      // 0x0010 (0x0001) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         PermissionIndex;                                  // 0x0014 (0x0004) [0x0000000000000000]               
-};
-
-// Function ProjectX.EpicConfig_X.Apply
-// [0x400020002] 
-struct UEpicConfig_X_execApply_Params
 {
 };
 
@@ -14409,7 +14591,7 @@ struct U__MatchRecorder_X__GetPlayerData_0x1_exec__MatchRecorder_X__GetPlayerDat
 // [0x00020003] 
 struct UMatchPlayerData_X_execSetSkills_Params
 {
-	struct FUpdatedPlayerSkillRating                   Update;                                           // 0x0000 (0x0080) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUpdatedPlayerSkillRating                   Update;                                           // 0x0000 (0x0088) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.MatchRecorder_X.__MatchRecorder_X__GetAbandonedPlayers_0x1
@@ -16800,6 +16982,15 @@ struct UOnlineGameParty_X_execIsMemberLocal_Params
 	bool                                               ReturnValue : 1;                                  // 0x0048 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function ProjectX.OnlineGameParty_X.HasMember
+// [0x00020003] 
+struct UOnlineGameParty_X_execHasMember_Params
+{
+	struct FUniqueNetId                                Member;                                           // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0048 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// int32_t                                         MemberIdx;                                        // 0x004C (0x0004) [0x0000000000000000]               
+};
+
 // Function ProjectX.OnlineGameParty_X.HasRemoteMember
 // [0x00020003] 
 struct UOnlineGameParty_X_execHasRemoteMember_Params
@@ -19047,9 +19238,9 @@ struct UParties_X_execSendLobbyBinaryData_Params
 	// class FString                                   Message;                                          // 0x0028 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
-// Function ProjectX.Parties_X.HandleSignedLobbyMessageFailed
+// Function ProjectX.Parties_X.HandleSignedLobbyMessageComplete
 // [0x20040003] 
-struct UParties_X_execHandleSignedLobbyMessageFailed_Params
+struct UParties_X_execHandleSignedLobbyMessageComplete_Params
 {
 	class URPC_SignedPartyChat_X*                      RPC;                                              // 0x0000 (0x0008) [0x0001400000000080] (CPF_Parm)    
 };
@@ -19201,6 +19392,13 @@ struct UParties_X_execCreateLobby_Params
 	uint8_t                                          padding0[7];                                      // 0x0009 (0x0007) PADDING TO SUPPORT 1 BYTE ALIGNMENT
 	class TArray<struct FLobbyMetaData>                InitialSettings;                                  // 0x0010 (0x0010) [0x0000000000400090] (CPF_OptionalParm | CPF_Parm | CPF_NeedCtorLink)
 	bool                                               ReturnValue : 1;                                  // 0x0020 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+};
+
+// Function ProjectX.Parties_X.EventSignedPartyChatSent
+// [0x00120001] 
+struct UParties_X_execEventSignedPartyChatSent_Params
+{
+	class UError*                                      SentError;                                        // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.Parties_X.EventSignedPartyChatRecieved
@@ -19886,14 +20084,16 @@ struct UOnlineGamePrivileges_X_execHandlePrivilegeCheckFinished_Params
 };
 
 // Function ProjectX.OnlineGamePrivileges_X.CreatePrivilegeCheck
-// [0x00080003] 
+// [0x00084003] 
 struct UOnlineGamePrivileges_X_execCreatePrivilegeCheck_Params
 {
 	int32_t                                            ControllerId;                                     // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
 	struct FScriptDelegate                             Callback;                                         // 0x0008 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	class UPrivilegeCheck_X*                           ReturnValue;                                      // 0x0020 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// class UPrivilegeCheck_X*                        PrivilegeCheck;                                   // 0x0028 (0x0008) [0x0000000000000000]               
+	int32_t                                            PlaylistId;                                       // 0x0020 (0x0004) [0x0000000000000090] (CPF_OptionalParm | CPF_Parm)
+	uint8_t                                          padding1[4];                                      // 0x0024 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class UPrivilegeCheck_X*                           ReturnValue;                                      // 0x0028 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// class UPrivilegeCheck_X*                        PrivilegeCheck;                                   // 0x0030 (0x0008) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGamePrivileges_X.TryToPlayOnlineAndUseUGC
@@ -20491,7 +20691,7 @@ struct U__OnlineGameParty_X__HasMultiplePlatforms_0x1_exec__OnlineGameParty_X__H
 // [0x40040003] 
 struct UOnlineGameSkill_X_exec__OnlineGameSkill_X__Construct_0x1_Params
 {
-	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.OnlineGameSkill_X.__OnlineGameSkill_X__CreateSyncPlayerSkillRPC_0x2
@@ -20603,10 +20803,10 @@ struct UOnlineGameSkill_X_execReplicateSeasonReward_Params
 struct UOnlineGameSkill_X_execHandleSkillsUpdated_Params
 {
 	class URPC_UpdateSkills_X*                         RPC;                                              // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
-	// struct FUpdatedPlayerSkillRating                PlayerRating;                                     // 0x0008 (0x0080) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0088 (0x0004) [0x0000000000000000]               
-	// struct FPlayerSeasonRewardProgress              Reward;                                           // 0x0090 (0x0050) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x2;                              // 0x00E0 (0x0004) [0x0000000000000000]               
+	// struct FUpdatedPlayerSkillRating                PlayerRating;                                     // 0x0008 (0x0088) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0090 (0x0004) [0x0000000000000000]               
+	// struct FPlayerSeasonRewardProgress              Reward;                                           // 0x0098 (0x0050) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x2;                              // 0x00E8 (0x0004) [0x0000000000000000]               
 };
 
 // Function ProjectX.OnlineGameSkill_X.SubmitMatch
@@ -20668,7 +20868,7 @@ struct UOnlineGameSkill_X_execGetUpdatedPlayerRating_Params
 	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	int32_t                                            Playlist;                                         // 0x0048 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	uint8_t                                          padding0[4];                                      // 0x004C (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
-	struct FUpdatedPlayerSkillRating                   ReturnValue;                                      // 0x0050 (0x0080) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	struct FUpdatedPlayerSkillRating                   ReturnValue;                                      // 0x0050 (0x0088) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameSkill_X.GetPlayerRating
@@ -20738,8 +20938,8 @@ struct UOnlineGameSkill_X_execSyncPartyMembersSkills_Params
 // [0x00020003] 
 struct UOnlineGameSkill_X_execCacheSkill_Params
 {
-	struct FUpdatedPlayerSkillRating                   Rating;                                           // 0x0000 (0x0080) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	int32_t                                            Playlist;                                         // 0x0080 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	struct FUpdatedPlayerSkillRating                   Rating;                                           // 0x0000 (0x0088) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	int32_t                                            Playlist;                                         // 0x0088 (0x0004) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.OnlineGameSkill_X.CacheSkills
@@ -20761,31 +20961,31 @@ struct UOnlineGameSkill_X_execPreCacheSkill_Params
 // [0x00020003] 
 struct UOnlineGameSkill_X_execHandlePartyDestroyed_Params
 {
-	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.OnlineGameSkill_X.HandlePartyLeaderChanged
 // [0x00020003] 
 struct UOnlineGameSkill_X_execHandlePartyLeaderChanged_Params
 {
-	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	struct FUniqueNetId                                NewLeader;                                        // 0x0008 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	struct FUniqueNetId                                NewLeader;                                        // 0x0008 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameSkill_X.HandlePartyMemberRemoved
 // [0x00020003] 
 struct UOnlineGameSkill_X_execHandlePartyMemberRemoved_Params
 {
-	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	struct FUniqueNetId                                InMemberId;                                       // 0x0008 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	struct FUniqueNetId                                InMemberId;                                       // 0x0008 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameSkill_X.HandlePartyMemberAdded
 // [0x00020003] 
 struct UOnlineGameSkill_X_execHandlePartyMemberAdded_Params
 {
-	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
-	struct FUniqueNetId                                InMemberId;                                       // 0x0008 (0x0048) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UOnlineGameParty_X*                          PartyObject;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	struct FUniqueNetId                                InMemberId;                                       // 0x0008 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlineGameSkill_X.GetSkillPlaylistID
@@ -20817,8 +21017,8 @@ struct UOnlineGameSkill_X_execClearPartyMembersSkill_Params
 // [0x00020003] 
 struct UOnlineGameSkill_X_execAllPlayersAreAroundTheSameRank_Params
 {
-	int32_t                                            PlaylistId;                                       // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
-	bool                                               ReturnValue : 1;                                  // 0x0004 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	int32_t                                            PlaylistId;                                       // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	bool                                               ReturnValue : 1;                                  // 0x0004 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class UPlaylistSkillCache_X*                    PlaylistSkillCache;                               // 0x0008 (0x0008) [0x0000000000000000]               
 };
 
@@ -20861,7 +21061,7 @@ struct U__OnlineGameParty_X__GetPlayersWithPrimaryMemberID_0x1_exec__OnlineGameP
 struct U__OnlineGameReservations_X__GetMigrationReservationData_0x1_exec__OnlineGameReservations_X__GetMigrationReservationData_0x1_Params
 {
 	struct FReservationData                            P;                                                // 0x0000 (0x0110) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// struct FMigrationReservationData                StructInitializer_0x1;                            // 0x0110 (0x00E0) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FMigrationReservationData                StructInitializer_0x1;                            // 0x0110 (0x0108) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.__OnlineGameReservations_X__RecordReservation_0x1.__OnlineGameReservations_X__RecordReservation_0x1
@@ -20871,27 +21071,19 @@ struct U__OnlineGameReservations_X__RecordReservation_0x1_exec__OnlineGameReserv
 	struct FReservationPlayerData                      P;                                                // 0x0000 (0x00A0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
-// Function ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x3
+// Function ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2
 // [0x00020003] 
-struct U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x3_Params
+struct U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x2_Params
 {
-	struct FMigrationReservationData                   P;                                                // 0x0000 (0x00E0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-};
-
-// Function ProjectX.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1.__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1
-// [0x00820003] 
-struct U__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1_exec__OnlineGameReservations_X__SetPlayersWithMigrationData_0x1_Params
-{
-	struct FMigrationReservationData                   P;                                                // 0x0000 (0x00E0) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// struct FReservationData                         StructInitializer_0x1;                            // 0x00E0 (0x0110) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	struct FMigrationReservationData                   P;                                                // 0x0000 (0x0108) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.__OnlineGameSkill_X__ClearPartyMembersSkill_0x1.__OnlineGameSkill_X__ClearPartyMembersSkill_0x1
 // [0x00020003] 
 struct U__OnlineGameSkill_X__ClearPartyMembersSkill_0x1_exec__OnlineGameSkill_X__ClearPartyMembersSkill_0x1_Params
 {
-	struct FPartyMember                                Member;                                           // 0x0000 (0x0180) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0180 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	struct FPartyMember                                Member;                                           // 0x0000 (0x0180) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	bool                                               ReturnValue : 1;                                  // 0x0180 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function ProjectX.__OnlineGameSkill_X__ClearSkill_0x1.__OnlineGameSkill_X__ClearSkill_0x1
@@ -20905,9 +21097,9 @@ struct U__OnlineGameSkill_X__ClearSkill_0x1_exec__OnlineGameSkill_X__ClearSkill_
 // [0x00880003] 
 struct UPlaylistSkillCache_X_execConvertUpdatedSkillRating_Params
 {
-	struct FUpdatedPlayerSkillRating                   InUpdatedRating;                                  // 0x0000 (0x0080) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FPlayerSkillRating                          ReturnValue;                                      // 0x0080 (0x0070) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-	// struct FPlayerSkillRating                       StructInitializer_0x1;                            // 0x00F0 (0x0070) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	struct FUpdatedPlayerSkillRating                   InUpdatedRating;                                  // 0x0000 (0x0088) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FPlayerSkillRating                          ReturnValue;                                      // 0x0088 (0x0070) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// struct FPlayerSkillRating                       StructInitializer_0x1;                            // 0x00F8 (0x0070) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.PlaylistSkillCache_X.GetPlayerIndex
@@ -20932,9 +21124,9 @@ struct UPlaylistSkillCache_X_execGetPlayerRating_Params
 struct UPlaylistSkillCache_X_execGetUpdatedPlayerRating_Params
 {
 	struct FUniqueNetId                                PlayerID;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FUpdatedPlayerSkillRating                   ReturnValue;                                      // 0x0048 (0x0080) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-	// int32_t                                         PlayerIdx;                                        // 0x00C8 (0x0004) [0x0000000000000000]               
-	// struct FUpdatedPlayerSkillRating                Rating;                                           // 0x00D0 (0x0080) [0x0000000000400000] (CPF_NeedCtorLink)
+	struct FUpdatedPlayerSkillRating                   ReturnValue;                                      // 0x0048 (0x0088) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
+	// int32_t                                         PlayerIdx;                                        // 0x00D0 (0x0004) [0x0000000000000000]               
+	// struct FUpdatedPlayerSkillRating                Rating;                                           // 0x00D8 (0x0088) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.PlaylistSkillCache_X.ClearSkill
@@ -20949,8 +21141,8 @@ struct UPlaylistSkillCache_X_execClearSkill_Params
 // [0x00020003] 
 struct UPlaylistSkillCache_X_execCacheSkill_Params
 {
-	struct FUpdatedPlayerSkillRating                   Rating;                                           // 0x0000 (0x0080) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	// int32_t                                         PlayerIdx;                                        // 0x0080 (0x0004) [0x0000000000000000]               
+	struct FUpdatedPlayerSkillRating                   Rating;                                           // 0x0000 (0x0088) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// int32_t                                         PlayerIdx;                                        // 0x0088 (0x0004) [0x0000000000000000]               
 };
 
 // Function ProjectX.PlaylistSkillCache_X.PreCacheSkill
@@ -20961,20 +21153,35 @@ struct UPlaylistSkillCache_X_execPreCacheSkill_Params
 	// int32_t                                         PlayerIdx;                                        // 0x0070 (0x0004) [0x0000000000000000]               
 };
 
+// Function ProjectX.PlaylistSkillCache_X.HandleRankedConfig
+// [0x00840003] 
+struct UPlaylistSkillCache_X_execHandleRankedConfig_Params
+{
+	// struct FRankedDisparitySettings                 NewSettings;                                      // 0x0000 (0x000C) [0x0000000000000000]               
+};
+
+// Function ProjectX.PlaylistSkillCache_X.SetPsyNetRankedDisparitySettings
+// [0x00020003] 
+struct UPlaylistSkillCache_X_execSetPsyNetRankedDisparitySettings_Params
+{
+	struct FRankedDisparitySettings                    InSettings;                                       // 0x0000 (0x000C) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function ProjectX.PlaylistSkillCache_X.AllPlayersAreAroundTheSameRank
 // [0x00820003] 
 struct UPlaylistSkillCache_X_execAllPlayersAreAroundTheSameRank_Params
 {
-	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
-	// int32_t                                         MaxTier;                                          // 0x0004 (0x0004) [0x0000000000000000]               
-	// int32_t                                         MinTier;                                          // 0x0008 (0x0004) [0x0000000000000000]               
-	// uint32_t                                        bPartyHasNewPlayer : 1;                           // 0x000C (0x0004) [0x0000000000000000] [0x00000001] 
-	// struct FUpdatedPlayerSkillRating                Skill;                                            // 0x0010 (0x0080) [0x0010000000400000] (CPF_NeedCtorLink)
-	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0090 (0x0004) [0x0000000000000000]               
-	// uint32_t                                        bHasNeverBeenRanked : 1;                          // 0x0094 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bIsNotVerySkilled : 1;                            // 0x0098 (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bNewPlayer : 1;                                   // 0x009C (0x0004) [0x0000000000000000] [0x00000001] 
-	// uint32_t                                        bRankIsTooHighForNewPlayers : 1;                  // 0x00A0 (0x0004) [0x0000000000000000] [0x00000001] 
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	// struct FRankedDisparitySettings                 DisparitySettings;                                // 0x0004 (0x000C) [0x0000000000000000]               
+	// int32_t                                         MaxTier;                                          // 0x0010 (0x0004) [0x0000000000000000]               
+	// int32_t                                         MinTier;                                          // 0x0014 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bPartyHasNewPlayer : 1;                           // 0x0018 (0x0004) [0x0000000000000000] [0x00000001] 
+	// struct FUpdatedPlayerSkillRating                Skill;                                            // 0x0020 (0x0088) [0x0010000000400000] (CPF_NeedCtorLink)
+	// int32_t                                         ForEachRefIndex_0x1;                              // 0x00A8 (0x0004) [0x0000000000000000]               
+	// uint32_t                                        bHasNeverBeenRanked : 1;                          // 0x00AC (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bIsNotVerySkilled : 1;                            // 0x00B0 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bNewPlayer : 1;                                   // 0x00B4 (0x0004) [0x0000000000000000] [0x00000001] 
+	// uint32_t                                        bRankIsTooHighForNewPlayers : 1;                  // 0x00B8 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function ProjectX.PlaylistSkillCache_X.EventPlaylistSkillChanged
@@ -20987,7 +21194,7 @@ struct UPlaylistSkillCache_X_execEventPlaylistSkillChanged_Params
 // [0x00820003] 
 struct U__OnlineGameSkill_X__HandleSyncedPlayerSkill_0x1_exec__OnlineGameSkill_X__HandleSyncedPlayerSkill_0x1_Params
 {
-	int32_t                                            RankedPlaylistID;                                 // 0x0000 (0x0004) [0x0001000000000080] (CPF_Parm)    
+	int32_t                                            RankedPlaylistID;                                 // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
 	// uint32_t                                        bHasNoDataForPlaylist : 1;                        // 0x0004 (0x0004) [0x0000000000000000] [0x00000001] 
 	// struct FPlayerSkillRating                       StructInitializer_0x1;                            // 0x0008 (0x0070) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
@@ -21185,6 +21392,20 @@ struct UOnlinePlayerFriends_X_exec__EpicFriendsPlugin__ChangeNotifyFunc_Params
 {
 };
 
+// Function ProjectX.OnlinePlayerFriends_X.Cheat_FillFriendListFakeData
+// [0x00820003] 
+struct UOnlinePlayerFriends_X_execCheat_FillFriendListFakeData_Params
+{
+	int32_t                                            NumberOfFriends;                                  // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	// class TArray<uint8_t>                           FriendStateArray;                                 // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class TArray<uint8_t>                           ArrayInitializer_0x1;                             // 0x0018 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// int32_t                                         I;                                                // 0x0028 (0x0004) [0x0000000000000000]               
+	// struct FUniqueNetId                             TempId;                                           // 0x0030 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FUniqueNetId                             StructInitializer_0x2;                            // 0x0078 (0x0048) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+	// struct FOnlineFriend                            TempOnlineFriend;                                 // 0x00C0 (0x0118) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FOnlineFriend                            StructInitializer_0x3;                            // 0x01D8 (0x0118) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
+};
+
 // Function ProjectX.OnlinePlayerFriends_X.RebuildFriendsCache
 // [0x00040003] 
 struct UOnlinePlayerFriends_X_execRebuildFriendsCache_Params
@@ -21236,10 +21457,11 @@ struct UOnlinePlayerFriends_X_execSetPlatformRichPresence_Params
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.HandleEpicFriendInviteAccepted
-// [0x00020003] 
+// [0x00820003] 
 struct UOnlinePlayerFriends_X_execHandleEpicFriendInviteAccepted_Params
 {
 	struct FUniqueNetId                                AcceptingPlayerId;                                // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	// struct FOnlineFriend                            NewFriend;                                        // 0x0048 (0x0118) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.HandleEpicFriendRemoved
@@ -21257,6 +21479,14 @@ struct UOnlinePlayerFriends_X_execRemoveEpicFriend_Params
 {
 	struct FUniqueNetId                                FriendId;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	// class U__OnlinePlayerFriends_X__RemoveEpicFriend_0x1* _0x1;                                             // 0x0048 (0x0008) [0x0000000000000000]               
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.DumpFriends
+// [0x00820003] 
+struct UOnlinePlayerFriends_X_execDumpFriends_Params
+{
+	// struct FUniqueNetId                             LinkedEpicAccount;                                // 0x0000 (0x0048) [0x0010000000400000] (CPF_NeedCtorLink)
+	// struct FOnlineFriend                            OnlineF;                                          // 0x0048 (0x0118) [0x0010000000400000] (CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.IsFriend
@@ -21282,6 +21512,8 @@ struct UOnlinePlayerFriends_X_execIsEpicFriend_Params
 	struct FUniqueNetId                                FriendId;                                         // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	bool                                               ReturnValue : 1;                                  // 0x0048 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// struct FUniqueNetId                             FriendEpicId;                                     // 0x0050 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UOnlinePlayer_X*                          CheckedPlayer;                                    // 0x0098 (0x0008) [0x0000000000000000]               
+	// uint32_t                                        bIsGuest : 1;                                     // 0x00A0 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.ConditionalUpdateFriendInMap
@@ -21323,13 +21555,6 @@ struct UOnlinePlayerFriends_X_execExtractStatusData_Params
 // [0x00040003] 
 struct UOnlinePlayerFriends_X_execHandleReadEpicFriendsAbandoned_Params
 {
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.HandleDownloadEpicFriendsTryComplete
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execHandleDownloadEpicFriendsTryComplete_Params
-{
-	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.HandleLinkedAccountsToBlockReceived
@@ -21374,9 +21599,9 @@ struct UOnlinePlayerFriends_X_execTriggerSocialCallback_Params
 	// struct FScriptDelegate                          Callback;                                         // 0x00B8 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
-// Function ProjectX.OnlinePlayerFriends_X.OnBlockListUpdated
+// Function ProjectX.OnlinePlayerFriends_X.UpdateBlocklistForUser
 // [0x00840003] 
-struct UOnlinePlayerFriends_X_execOnBlockListUpdated_Params
+struct UOnlinePlayerFriends_X_execUpdateBlocklistForUser_Params
 {
 	uint8_t                                            LocalUserNum;                                     // 0x0000 (0x0001) [0x0000000000000080] (CPF_Parm)    
 	// class TArray<struct FUniqueNetId>               LinkedAccountsToBlock;                            // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
@@ -21389,17 +21614,17 @@ struct UOnlinePlayerFriends_X_execOnBlockListUpdated_Params
 	// struct FOnlineFriend                            StructInitializer_0x1;                            // 0x01A8 (0x0118) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
-// Function ProjectX.OnlinePlayerFriends_X.DownloadEpicFriendsList
+// Function ProjectX.OnlinePlayerFriends_X.OnBlockListUpdated
 // [0x00040003] 
-struct UOnlinePlayerFriends_X_execDownloadEpicFriendsList_Params
+struct UOnlinePlayerFriends_X_execOnBlockListUpdated_Params
 {
-	// uint32_t                                        bEpicFriendDownloadSuccessful : 1;                // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
 };
 
-// Function ProjectX.OnlinePlayerFriends_X.BeginEpicFriendsDownloadAttempts
-// [0x00020003] 
-struct UOnlinePlayerFriends_X_execBeginEpicFriendsDownloadAttempts_Params
+// Function ProjectX.OnlinePlayerFriends_X.DelayedUpdateBlockList
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execDelayedUpdateBlockList_Params
 {
+	uint8_t                                            LocalUserNum;                                     // 0x0000 (0x0001) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.HandleOnReceivedLinkedAccounts
@@ -21430,28 +21655,6 @@ struct UOnlinePlayerFriends_X_execValidateFriendNames_Params
 	// int32_t                                         ForEachRefIndex_0x1;                              // 0x0130 (0x0004) [0x0000000000000000]               
 };
 
-// Function ProjectX.OnlinePlayerFriends_X.UpdateFriendsFromOnlineSub
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execUpdateFriendsFromOnlineSub_Params
-{
-	// uint8_t                                         Result;                                           // 0x0000 (0x0001) [0x0000000000000000]               
-	// class TArray<struct FOnlineFriend>              TempFriendArray;                                  // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.DelayedUpdateFriendsFromOnlineSub
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execDelayedUpdateFriendsFromOnlineSub_Params
-{
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.UpdateFriendsFromEpicSub
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execUpdateFriendsFromEpicSub_Params
-{
-	// uint8_t                                         Result;                                           // 0x0000 (0x0001) [0x0000000000000000]               
-	// class TArray<struct FOnlineFriend>              TempFriendArray;                                  // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
-};
-
 // Function ProjectX.OnlinePlayerFriends_X.SetEpicFriendData
 // [0x00440003] 
 struct UOnlinePlayerFriends_X_execSetEpicFriendData_Params
@@ -21461,12 +21664,6 @@ struct UOnlinePlayerFriends_X_execSetEpicFriendData_Params
 	class TArray<struct FOnlineFriend>                 OutInvites;                                       // 0x0018 (0x0010) [0x0000000000400180] (CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	// class TArray<struct FOnlineFriend>              FilterLocal_0x1;                                  // 0x0028 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 	// class TArray<struct FOnlineFriend>              FilterLocal_0x2;                                  // 0x0038 (0x0010) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.DelayedUpdateFriendsFromEpicSub
-// [0x00080003] 
-struct UOnlinePlayerFriends_X_execDelayedUpdateFriendsFromEpicSub_Params
-{
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.HandleDeclineEpicFriendInviteComplete
@@ -21589,26 +21786,6 @@ struct UOnlinePlayerFriends_X_execOnPlatformFriendsDownloadAbandoned_Params
 {
 };
 
-// Function ProjectX.OnlinePlayerFriends_X.HandleDownloadPlatformFriendsTryComplete
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execHandleDownloadPlatformFriendsTryComplete_Params
-{
-	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.DownloadPlatformFriendsList
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execDownloadPlatformFriendsList_Params
-{
-	// uint32_t                                        bPlatformFriendDownloadSuccessful : 1;            // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.BeginDownloadPlatformFriendsListAttempts
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execBeginDownloadPlatformFriendsListAttempts_Params
-{
-};
-
 // Function ProjectX.OnlinePlayerFriends_X.GetSocialMetrics
 // [0x00040003] 
 struct UOnlinePlayerFriends_X_execGetSocialMetrics_Params
@@ -21621,15 +21798,7 @@ struct UOnlinePlayerFriends_X_execGetSocialMetrics_Params
 struct UOnlinePlayerFriends_X_execAssociatePlatformWithEpic_Params
 {
 	struct FUniqueNetId                                PlatformId;                                       // 0x0000 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-	struct FUniqueNetId                                EpicId;                                           // 0x0048 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.LinkIds
-// [0x00440003] 
-struct UOnlinePlayerFriends_X_execLinkIds_Params
-{
-	struct FUniqueNetId                                PlatformId;                                       // 0x0000 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
-	struct FUniqueNetId                                EpicId;                                           // 0x0048 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                EpicID;                                           // 0x0048 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.LinkEpicToPlatform
@@ -21680,7 +21849,7 @@ struct UOnlinePlayerFriends_X_execGetEpicId_Params
 {
 	struct FUniqueNetId                                PlatformId;                                       // 0x0000 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	struct FUniqueNetId                                ReturnValue;                                      // 0x0048 (0x0048) [0x0000000000400580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm | CPF_NeedCtorLink)
-	// struct FUniqueNetId                             EpicId;                                           // 0x0090 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
+	// struct FUniqueNetId                             EpicID;                                           // 0x0090 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FUniqueNetId                             StructInitializer_0x1;                            // 0x00D8 (0x0048) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)
 };
 
@@ -21705,7 +21874,7 @@ struct UOnlinePlayerFriends_X_execWaitForBlockListDownload_Params
 // [0x00020003] 
 struct UOnlinePlayerFriends_X_execWaitForPlayerBlockedStatus_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	struct FScriptDelegate                             Callback;                                         // 0x0010 (0x0018) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
@@ -21732,13 +21901,6 @@ struct UOnlinePlayerFriends_X_execBlockPlayer_Params
 // [0x00020003] 
 struct UOnlinePlayerFriends_X_execDownloadBlockedList_Params
 {
-};
-
-// Function ProjectX.OnlinePlayerFriends_X.HandlePsyNetConnected
-// [0x00040003] 
-struct UOnlinePlayerFriends_X_execHandlePsyNetConnected_Params
-{
-	class UPsyNetConnection_X*                         C;                                                // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.ConvertPsyNetResponseToOnlineFriend
@@ -21771,6 +21933,82 @@ struct UOnlinePlayerFriends_X_execHandleOSSConfigChanged_Params
 	class UOSSConfig_X*                                InOSSConfig;                                      // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
+// Function ProjectX.OnlinePlayerFriends_X.UpdateFriendsFromEpicSub
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execUpdateFriendsFromEpicSub_Params
+{
+	// uint8_t                                         Result;                                           // 0x0000 (0x0001) [0x0000000000000000]               
+	// class TArray<struct FOnlineFriend>              TempFriendArray;                                  // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.DelayedUpdateFriendsFromEpicSub
+// [0x00080003] 
+struct UOnlinePlayerFriends_X_execDelayedUpdateFriendsFromEpicSub_Params
+{
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.HandleDownloadEpicFriendsTryComplete
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execHandleDownloadEpicFriendsTryComplete_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.DownloadEpicFriendsList
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execDownloadEpicFriendsList_Params
+{
+	// uint32_t                                        bEpicFriendDownloadSuccessful : 1;                // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.BeginEpicFriendsDownloadAttempts
+// [0x00020003] 
+struct UOnlinePlayerFriends_X_execBeginEpicFriendsDownloadAttempts_Params
+{
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.UpdateFriendsFromOnlineSub
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execUpdateFriendsFromOnlineSub_Params
+{
+	// uint8_t                                         Result;                                           // 0x0000 (0x0001) [0x0000000000000000]               
+	// class TArray<struct FOnlineFriend>              TempFriendArray;                                  // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// float                                           UpdateFriendsDelay;                               // 0x0018 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.DelayedUpdateFriendsFromOnlineSub
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execDelayedUpdateFriendsFromOnlineSub_Params
+{
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.HandleDownloadPlatformFriendsTryComplete
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execHandleDownloadPlatformFriendsTryComplete_Params
+{
+	uint32_t                                           bSuccess : 1;                                     // 0x0000 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.DownloadPlatformFriendsList
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execDownloadPlatformFriendsList_Params
+{
+	// uint32_t                                        bPlatformFriendDownloadSuccessful : 1;            // 0x0000 (0x0004) [0x0000000000000000] [0x00000001] 
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.BeginPlatformFriendsDownloadAttempts
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execBeginPlatformFriendsDownloadAttempts_Params
+{
+};
+
+// Function ProjectX.OnlinePlayerFriends_X.HandlePsyNetConnected
+// [0x00040003] 
+struct UOnlinePlayerFriends_X_execHandlePsyNetConnected_Params
+{
+	class UPsyNetConnection_X*                         C;                                                // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
 // Function ProjectX.OnlinePlayerFriends_X.SubscribeToEpicFriendsPlugin
 // [0x00020003] 
 struct UOnlinePlayerFriends_X_execSubscribeToEpicFriendsPlugin_Params
@@ -21790,7 +22028,7 @@ struct UOnlinePlayerFriends_X_execOnInit_Params
 struct UOnlinePlayerFriends_X_execEventPlayerIdsAssociated_Params
 {
 	struct FUniqueNetId                                PlatformId;                                       // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	struct FUniqueNetId                                EpicId;                                           // 0x0048 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                EpicID;                                           // 0x0048 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.EventEpicFriendsPluginAdded
@@ -21804,7 +22042,7 @@ struct UOnlinePlayerFriends_X_execEventEpicFriendsPluginAdded_Params
 // [0x00120001] 
 struct UOnlinePlayerFriends_X_execEventBlockStatusReceived_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	uint32_t                                           bBlocked : 1;                                     // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 };
 
@@ -21857,6 +22095,7 @@ struct UOnlinePlayerFriends_X_execEventEpicPlayerUnfriended_Params
 struct UOnlinePlayerFriends_X_execEventEpicFriendInviteAccepted_Params
 {
 	struct FUniqueNetId                                AcceptingPlayerId;                                // 0x0000 (0x0048) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      AcceptingPlayerName;                              // 0x0048 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 };
 
 // Function ProjectX.OnlinePlayerFriends_X.EventEpicFriendInviteFailed
@@ -21996,6 +22235,13 @@ struct URetryDelayer_X_execRetryOrAbandon_Params
 {
 	// int32_t                                         NextDelayIndex;                                   // 0x0000 (0x0004) [0x0000000000000000]               
 	// float                                           NextDelaySeconds;                                 // 0x0004 (0x0004) [0x0000000000000000]               
+};
+
+// Function ProjectX.RetryDelayer_X.IsRunning
+// [0x00020003] 
+struct URetryDelayer_X_execIsRunning_Params
+{
+	bool                                               ReturnValue : 1;                                  // 0x0000 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function ProjectX.RetryDelayer_X.Start
@@ -22222,7 +22468,7 @@ struct UOnlinePlayerStorageSync_X_execEventSyncSuccess_Params
 // [0x00020003] 
 struct U__Parties_X__HandleIncomingPartyNotification_0x1_exec__Parties_X__HandleIncomingPartyNotification_0x1_Params
 {
-	class FString                                      EpicId;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class FString                                      EpicID;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	uint32_t                                           bBlocked : 1;                                     // 0x0010 (0x0004) [0x0000000000000080] [0x00000001] (CPF_Parm)
 	// uint8_t                                         InteractionPerm;                                  // 0x0014 (0x0001) [0x0000000000000000]               
 	// class UOnlineSessionManager*                    SessionManager;                                   // 0x0018 (0x0008) [0x0000000000000000]               
@@ -25703,7 +25949,7 @@ struct UDDoSService_X_execGetDDoSServiceURL_Params
 };
 
 // Function ProjectX.DDoSService_X.CreateDDoSServiceWebRequest
-// [0x00880003] 
+// [0x00884003] 
 struct UDDoSService_X_execCreateDDoSServiceWebRequest_Params
 {
 	class FString                                      ServicePort;                                      // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
@@ -25711,7 +25957,7 @@ struct UDDoSService_X_execCreateDDoSServiceWebRequest_Params
 	class TArray<class FString>                        ClientIPs;                                        // 0x0020 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      DedicatedServerInstanceId;                        // 0x0030 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	uint32_t                                           bEnabled : 1;                                     // 0x0040 (0x0004) [0x0001000000000080] [0x00000001] (CPF_Parm)
-	uint8_t                                          padding0[4];                                      // 0x0044 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	uint32_t                                           bSendPlayerIps : 1;                               // 0x0044 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
 	class UWebRequest_X*                               ReturnValue;                                      // 0x0048 (0x0008) [0x0001000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class UWebRequest_X*                            Request;                                          // 0x0050 (0x0008) [0x0000000000000000]               
 	// struct FDDoSServicePayloadStruct                Payload;                                          // 0x0058 (0x0038) [0x0001000000400000] (CPF_NeedCtorLink)
@@ -25730,13 +25976,14 @@ struct UDDoSService_X_execStartDDoSService_Params
 };
 
 // Function ProjectX.DDoSService_X.EndDDoSService
-// [0x00080002] 
+// [0x00084002] 
 struct UDDoSService_X_execEndDDoSService_Params
 {
 	class FString                                      ServicePort;                                      // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      GamePort;                                         // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      DedicatedServerInstanceId;                        // 0x0020 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
-	bool                                               ReturnValue : 1;                                  // 0x0030 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
+	uint32_t                                           bSendPlayerIps : 1;                               // 0x0030 (0x0004) [0x0001000000000090] [0x00000001] (CPF_OptionalParm | CPF_Parm)
+	bool                                               ReturnValue : 1;                                  // 0x0034 (0x0004) [0x0001000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// class UWebRequest_X*                            Request;                                          // 0x0038 (0x0008) [0x0000000000000000]               
 };
 
@@ -25762,7 +26009,7 @@ struct UDDoSService_X_execHandleDDoSServiceStartComplete_Params
 };
 
 // Function ProjectX.DDoSService_X.SendDDoSServiceEnd
-// [0x00020000] 
+// [0x00020002] 
 struct UDDoSService_X_execSendDDoSServiceEnd_Params
 {
 	class FString                                      ServicePort;                                      // 0x0000 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
@@ -25800,6 +26047,12 @@ struct UDDoSService_X_execSendDDoSServiceStart_Params
 	class FString                                      GamePort;                                         // 0x0010 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class TArray<class FString>                        ClientIPs;                                        // 0x0020 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
 	class FString                                      DedicatedServerInstanceId;                        // 0x0030 (0x0010) [0x0001000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
+// Function ProjectX.DDoSService_X.ResetDDoSServiceCacheState
+// [0x00020003] 
+struct UDDoSService_X_execResetDDoSServiceCacheState_Params
+{
 };
 
 // Function ProjectX.DDoSService_X.Init
@@ -26351,6 +26604,15 @@ struct UEncodeObjectJson_X_execEncode_Params
 	class UEncodeObject_X*                             ReturnValue;                                      // 0x0008 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
+// Function ProjectX.__EOSHelpers_X__RequestClientAuthToken_0x1.__EOSHelpers_X__RequestClientAuthToken_0x1
+// [0x00020003] 
+struct U__EOSHelpers_X__RequestClientAuthToken_0x1_exec__EOSHelpers_X__RequestClientAuthToken_0x1_Params
+{
+	class UWebRequest_X*                               Response;                                         // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+	// class FString                                   ResponseAsJSON;                                   // 0x0008 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
+	// class UEASAuthResponse*                         ResponseAsObject;                                 // 0x0018 (0x0008) [0x0000000000000000]               
+};
+
 // Function ProjectX.Explosion_X.InternalMuteExplosion
 // [0x00880103] 
 struct AExplosion_X_execInternalMuteExplosion_Params
@@ -26416,6 +26678,13 @@ struct AExplosion_X_eventPostBeginPlay_Params
 struct AExplosion_X_eventReplicatedEvent_Params
 {
 	class FName                                        VarName;                                          // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
+};
+
+// Function ProjectX.Explosion_X.EventSpawnFXActorInitialized
+// [0x00120001] 
+struct AExplosion_X_execEventSpawnFXActorInitialized_Params
+{
+	class AFXActor_X*                                  SpawnActor;                                       // 0x0000 (0x0008) [0x0000000000000080] (CPF_Parm)    
 };
 
 // Function ProjectX.IOnlineGameHost_X.GetCustomMatchOwner
@@ -26990,6 +27259,21 @@ struct UMatchInfoMessage_X_execGetReservation_Params
 	// struct FPsyNetBeaconReservation                 Reservation;                                      // 0x0048 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
 };
 
+// Function ProjectX.MatchInfoWebService_X.Query
+// [0x400820802] 
+struct UMatchInfoWebService_X_eventQuery_Params
+{
+	class UWebRequest*                                 Request;                                          // 0x0000 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	class UWebResponse*                                Response;                                         // 0x0008 (0x0008) [0x0001000000000080] (CPF_Parm)    
+	// struct FMatchInfoJson                           Info;                                             // 0x0010 (0x0028) [0x0001000000400000] (CPF_NeedCtorLink)
+};
+
+// Function ProjectX.MatchInfoWebService_X.Init
+// [0x400020002] 
+struct UMatchInfoWebService_X_execInit_Params
+{
+};
+
 // Function ProjectX.MatchLog_X.ConditionalSendWebRequest
 // [0x00040003] 
 struct UMatchLog_X_execConditionalSendWebRequest_Params
@@ -27032,6 +27316,14 @@ struct UMatchLog_X_execGetLogFileSize_Params
 // [0x00020003] 
 struct UMatchLog_X_execStart_Params
 {
+};
+
+// Function ProjectX.MatchSetupFailedMessage_X.SetMessageInfo
+// [0x00020003] 
+struct UMatchSetupFailedMessage_X_execSetMessageInfo_Params
+{
+	class FString                                      InInfo;                                           // 0x0000 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+	class UMatchSetupFailedMessage_X*                  ReturnValue;                                      // 0x0010 (0x0008) [0x0000000000000580] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 };
 
 // Function ProjectX.MaterialEffect_X.GetActiveEffects
@@ -28733,6 +29025,15 @@ struct UReservationsMetrics_X_execPlayerCanceled_Params
 {
 };
 
+// Function ProjectX.ReservationsMetrics_X.MapFailedToLoad
+// [0x00020003] 
+struct UReservationsMetrics_X_execMapFailedToLoad_Params
+{
+	int32_t                                            PlaylistId;                                       // 0x0000 (0x0004) [0x0000000000000080] (CPF_Parm)    
+	uint8_t                                          padding0[4];                                      // 0x0004 (0x0004) PADDING TO SUPPORT 1 BYTE ALIGNMENT
+	class FString                                      MapName;                                          // 0x0008 (0x0010) [0x0000000000400080] (CPF_Parm | CPF_NeedCtorLink)
+};
+
 // Function ProjectX.ReservationsMetrics_X.NotAllPlayersJoinedError
 // [0x00020003] 
 struct UReservationsMetrics_X_execNotAllPlayersJoinedError_Params
@@ -29720,6 +30021,12 @@ struct UOnlineResource_X_execRetrySync_Params
 {
 };
 
+// Function ProjectX.OnlineResource_X.ClearSyncState
+// [0x00020003] 
+struct UOnlineResource_X_execClearSyncState_Params
+{
+};
+
 // Function ProjectX.OnlineResource_X.SyncData
 // [0x00024003] 
 struct UOnlineResource_X_execSyncData_Params
@@ -29860,7 +30167,7 @@ struct UPartySequence_InviteToParty_X_execInviteToPsyNetParty_Params
 struct UPartySequence_InviteToParty_X_execInviteToParty_Params
 {
 	struct FUniqueLobbyId                              LobbyId;                                          // 0x0000 (0x0010) [0x0000000000000182] (CPF_Const | CPF_Parm | CPF_OutParm)
-	struct FUniqueNetId                                EpicId;                                           // 0x0010 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
+	struct FUniqueNetId                                EpicID;                                           // 0x0010 (0x0048) [0x0000000000400182] (CPF_Const | CPF_Parm | CPF_OutParm | CPF_NeedCtorLink)
 	bool                                               ReturnValue : 1;                                  // 0x0058 (0x0004) [0x0000000000000580] [0x00000001] (CPF_Parm | CPF_OutParm | CPF_ReturnParm)
 	// struct FUniqueNetId                             PlatformId;                                       // 0x0060 (0x0048) [0x0000000000400000] (CPF_NeedCtorLink)
 	// struct FUniqueNetId                             StructInitializer_0x1;                            // 0x00A8 (0x0048) [0x0000000000400102] (CPF_Const | CPF_OutParm | CPF_NeedCtorLink)

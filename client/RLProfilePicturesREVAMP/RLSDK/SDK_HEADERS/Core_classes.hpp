@@ -1,9 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 20 (v2.59) 10/14/2025 05:30PM
-# Generated with the CodeRedGenerator v1.1.5
+# Rocket League SDK (RLSDK) Season 22 (v2.67)
+# Generated with CodeRedGenerator v1.1.5 on 03/23/2026 06:35PM
 # ========================================================================================= #
 # File: Core_classes.hpp
+# ========================================================================================= #
+# Psyonix Build ID: 260316.80791.512269
+# Build Date: Mar 16 2026 23:04:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/CodeRedModding/CodeRed-Generator, discord.gg/d5ahhQmJbJ
@@ -202,6 +205,62 @@ enum class EVoiceResultCode : uint8_t
 	VRC_VoiceModerationError                           = 8,
 	VRC_UnexpectedError                                = 9,
 	VRC_END                                            = 10
+};
+
+// Enum Core._Types_Core.EClientIntegrityViolation
+enum class EClientIntegrityViolation : uint8_t
+{
+	ECIV_Invalid                                       = 0,
+	ECIV_IntegrityCatalogNotFound                      = 1,
+	ECIV_IntegrityCatalogError                         = 2,
+	ECIV_IntegrityCatalogCertificateRevoked            = 3,
+	ECIV_IntegrityCatalogMissingMainExecutable         = 4,
+	ECIV_GameFileMismatch                              = 5,
+	ECIV_RequiredGameFileNotFound                      = 6,
+	ECIV_UnknownGameFileForbidden                      = 7,
+	ECIV_SystemFileUntrusted                           = 8,
+	ECIV_ForbiddenModuleLoaded                         = 9,
+	ECIV_CorruptedMemory                               = 10,
+	ECIV_ForbiddenToolDetected                         = 11,
+	ECIV_InternalAntiCheatViolation                    = 12,
+	ECIV_CorruptedNetworkMessageFlow                   = 13,
+	ECIV_VirtualMachineNotAllowed                      = 14,
+	ECIV_ForbiddenSystemConfiguration                  = 15,
+	ECIV_END                                           = 16
+};
+
+// Enum Core._Types_Core.EClientAuthStatus
+enum class EClientAuthStatus : uint8_t
+{
+	ECAS_Invalid                                       = 0,
+	ECAS_LocalAuthComplete                             = 1,
+	ECAS_RemoteAuthComplete                            = 2,
+	ECAS_END                                           = 3
+};
+
+// Enum Core._Types_Core.EClientActionCode
+enum class EClientActionCode : uint8_t
+{
+	ECAC_Invalid                                       = 0,
+	ECAC_RemovePlayer                                  = 1,
+	ECAC_END                                           = 2
+};
+
+// Enum Core._Types_Core.EClientActionReason
+enum class EClientActionReason : uint8_t
+{
+	ECAR_Invalid                                       = 0,
+	ECAR_InternalError                                 = 1,
+	ECAR_InvalidMessage                                = 2,
+	ECAR_AuthenticationFailed                          = 3,
+	ECAR_NullClient                                    = 4,
+	ECAR_HeartbeatTimeout                              = 5,
+	ECAR_ClientViolation                               = 6,
+	ECAR_BackendViolation                              = 7,
+	ECAR_TemporaryCooldown                             = 8,
+	ECAR_TemporaryBanned                               = 9,
+	ECAR_PermanentBanned                               = 10,
+	ECAR_END                                           = 11
 };
 
 // Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate29
@@ -1413,12 +1472,11 @@ enum class EContentKeyIndex_PrimeUpdate56 : uint8_t
 	PrimeUpdate56_4F9D85A4DAAC2ADC767DE907A782F6D0     = 23,
 	PrimeUpdate56_F85BF95681F2B190DB7CE719FC4F2D4B     = 24,
 	PrimeUpdate56_72245A3AA2009FDCADE521458E9E03E7     = 25,
-	PrimeUpdate56_E83BEBA1D39472EB242EDB0F36E5D705     = 26,
-	PrimeUpdate56_7885584A2661BF346EA285C88957C5A5     = 27,
-	PrimeUpdate56_A43BAB4FD129D0AB1A42BBD3D1DFFB9F     = 28,
-	PrimeUpdate56_D41F80EA1BEF3C55560464959F9B5FFA     = 29,
-	PrimeUpdate56_92A777E7448F613619B98E4FD3AD056D     = 30,
-	PrimeUpdate56_END                                  = 31
+	PrimeUpdate56_7885584A2661BF346EA285C88957C5A5     = 26,
+	PrimeUpdate56_A43BAB4FD129D0AB1A42BBD3D1DFFB9F     = 27,
+	PrimeUpdate56_D41F80EA1BEF3C55560464959F9B5FFA     = 28,
+	PrimeUpdate56_92A777E7448F613619B98E4FD3AD056D     = 29,
+	PrimeUpdate56_END                                  = 30
 };
 
 // Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate56
@@ -1443,6 +1501,68 @@ enum class EContentKeyIndex_PrimeUpdate56_2 : uint8_t
 	PrimeUpdate56_1_END                                = 16
 };
 
+// Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate57
+enum class EContentKeyIndex_PrimeUpdate57 : uint8_t
+{
+	PrimeUpdate57_EE5AB153D5CEB4BFFDBEDCD01FDA496D     = 0,
+	PrimeUpdate57_C3F1B67C3E335BDF5947635E35B57FC3     = 1,
+	PrimeUpdate57_C957E61A8A501083F610DC76C760226B     = 2,
+	PrimeUpdate57_8BE923D162C0552F4F13F87C40191C3A     = 3,
+	PrimeUpdate57_88E13336CA73EA19976636CD1FC122B1     = 4,
+	PrimeUpdate57_09BAA3CA54075FBB240817C64A089ADC     = 5,
+	PrimeUpdate57_E2729381E7A54D0421EA45FDFD412C22     = 6,
+	PrimeUpdate57_9B1B037858B80596344329E397A9C4FA     = 7,
+	PrimeUpdate57_393B6BAA79813887F231F8440F7CB09A     = 8,
+	PrimeUpdate57_BAD2B70DBBA2D010CF667F9B063DA1A8     = 9,
+	PrimeUpdate57_6973F185F7F305C4FED77B406408C71F     = 10,
+	PrimeUpdate57_658386F8264D207FAB4499F6E15DF61B     = 11,
+	PrimeUpdate57_145C0C34C82C807512CD96F87BD541B0     = 12,
+	PrimeUpdate57_E4B27FD592AAEC8742AFC933252F04BB     = 13,
+	PrimeUpdate57_9BD6FB91FD7E78075B537C4A91441D80     = 14,
+	PrimeUpdate57_8B9A200098588BC6C32DEEDC0DEA9539     = 15,
+	PrimeUpdate57_F2EB664D7D0199FEF19D99A6F765A64F     = 16,
+	PrimeUpdate57_306C73B9F5BA0CF2718946DA8291275E     = 17,
+	PrimeUpdate57_249FD98E4BA1B52EF059B315064F5A8D     = 18,
+	PrimeUpdate57_CC908A883D25989184244D2483275AAC     = 19,
+	PrimeUpdate57_537B9F851E6A3396907EDB19DE477E91     = 20,
+	PrimeUpdate57_00F6EAA14FAE66FE6E5D494B141742D6     = 21,
+	PrimeUpdate57_47823B257BDEFFFFA69577E633EC850A     = 22,
+	PrimeUpdate57_92D73769B8F6B8DDEACAD18D98F91C0E     = 23,
+	PrimeUpdate57_E29CDC661A12BD09F1D0DD406BCB9269     = 24,
+	PrimeUpdate57_43333190CFD362CC7731FCB9A6726794     = 25,
+	PrimeUpdate57_D4DE636E25B79579CB44A0223FA34643     = 26,
+	PrimeUpdate57_45C6CF3952D0CE201A0C6CCE89C9CB22     = 27,
+	PrimeUpdate57_5194EDEBAD3464C1ED34B9AAE278FEA1     = 28,
+	PrimeUpdate57_C82DF6ABD2CF677D5BAF4A9E72F59C9F     = 29,
+	PrimeUpdate57_4D135E230392BE9E15580016BCCE0506     = 30,
+	PrimeUpdate57_4EB99B76E407CB77A5F815FFC6EC86C2     = 31,
+	PrimeUpdate57_7F859AE48595639FD9B436708D4E3D57     = 32,
+	PrimeUpdate57_END                                  = 33
+};
+
+// Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate57
+enum class EContentKeyIndex_PrimeUpdate57_2 : uint8_t
+{
+	PrimeUpdate57_1_4A3D7913BE5BAA142DE1EF49B5047440   = 0,
+	PrimeUpdate57_1_C4A11FD6AD1CA6437D4789332AD521DD   = 1,
+	PrimeUpdate57_1_2AE5E6D5A89A744763E0E156FEB5FFCB   = 2,
+	PrimeUpdate57_1_899D78BFFBA7AEF27F62712C16882652   = 3,
+	PrimeUpdate57_1_8B41D51DCE8E67411A54F3B6CA0D6521   = 4,
+	PrimeUpdate57_1_DACD8BE1E088920351C1C0BA5439235F   = 5,
+	PrimeUpdate57_1_1C6B3221D077D7BC7EE517A006940090   = 6,
+	PrimeUpdate57_1_CE24375404EA7FBD6F0741FFB6EC5248   = 7,
+	PrimeUpdate57_1_33100BDD87C1285DAFEEBDE665231E71   = 8,
+	PrimeUpdate57_1_C4E38ECB2703E100A22CC00863162BE8   = 9,
+	PrimeUpdate57_1_F00B1F4FE1B9D47D8BE9F3B044BA714C   = 10,
+	PrimeUpdate57_1_7E6EB67A68C2852E4846A468B115A085   = 11,
+	PrimeUpdate57_1_FB53C0448C006E63E41BACC063E680AF   = 12,
+	PrimeUpdate57_1_F6D9978DB43CDE9A1C5540B0D191D700   = 13,
+	PrimeUpdate57_1_88292212FCCEA5C66FB9CCF743677B9C   = 14,
+	PrimeUpdate57_1_39B8E2CE7627ADD60BFB4C67B14FA8B8   = 15,
+	PrimeUpdate57_1_849609CDCBB78E31418006D297020E44   = 16,
+	PrimeUpdate57_1_END                                = 17
+};
+
 // Enum Core._Types_Generated.EContentKeyIndex_ContinuousIntegration
 enum class EContentKeyIndex_ContinuousIntegration : uint8_t
 {
@@ -1451,6 +1571,37 @@ enum class EContentKeyIndex_ContinuousIntegration : uint8_t
 	ContinuousIntegration_BC2E369B178A16B81F7B990426A8D59F = 2,
 	ContinuousIntegration_0834F4083483791F04893BE705044600 = 3,
 	ContinuousIntegration_END                          = 4
+};
+
+// Enum Core._Types_Generated.EContentKeyIndex_PrimeUpdate58
+enum class EContentKeyIndex_PrimeUpdate58 : uint8_t
+{
+	PrimeUpdate58_E7E3C36245058DF613343523909109DA     = 0,
+	PrimeUpdate58_14E5B05BCBC31EF164CA854284CD469F     = 1,
+	PrimeUpdate58_82508C6A880BEB072A12F71B0C738C90     = 2,
+	PrimeUpdate58_7774520DBF2F45E24924B20C06E50611     = 3,
+	PrimeUpdate58_DD27B9D6ADBEF9B39EE4979362804352     = 4,
+	PrimeUpdate58_1E68E75789E94AB9C22FC87AFF02755A     = 5,
+	PrimeUpdate58_1F24DA065FD3EC2118139B8B2DA829DB     = 6,
+	PrimeUpdate58_4EC428C4EB99B3227428A71433DB126E     = 7,
+	PrimeUpdate58_D01DB7EEBF3F0C58EDD7373720ADF74C     = 8,
+	PrimeUpdate58_9502160CD786E1D11A8A9D4264F360AE     = 9,
+	PrimeUpdate58_38C4A331B2A3663743F9F5D8D53E03CC     = 10,
+	PrimeUpdate58_E62D0750C0BB3BAD93BF945BEFC4A08C     = 11,
+	PrimeUpdate58_FBD324F2F3910942A36407CB1F3C469C     = 12,
+	PrimeUpdate58_36520DC9D4A37A689F4860B553E7C484     = 13,
+	PrimeUpdate58_E36EFE30A59858F099EA3D9094D459D0     = 14,
+	PrimeUpdate58_8AB645331E4A743C96705AF51EC0E33E     = 15,
+	PrimeUpdate58_856A80B0F815416B6BA34E43DAA02DC4     = 16,
+	PrimeUpdate58_9DA437D64EF7CA216220841BF7A8F4D7     = 17,
+	PrimeUpdate58_336F2C5FE4C558BA1C29188B67C101F7     = 18,
+	PrimeUpdate58_82E57B5775935EDE1966EA840063376B     = 19,
+	PrimeUpdate58_8921C97575B323C3C63ABCE903FBAD9D     = 20,
+	PrimeUpdate58_0E4A1DA4BA229E5C9C1EA03626A91872     = 21,
+	PrimeUpdate58_8F33C3549CF4AD681AF8B4EA2883E28F     = 22,
+	PrimeUpdate58_3C9517E0EC10286A878BF15C60B7FB7F     = 23,
+	PrimeUpdate58_E3082C5DC15A2B90F4E2C18C238A7974     = 24,
+	PrimeUpdate58_END                                  = 25
 };
 
 // Enum Core.DistributionVector.EDistributionVectorLockFlags
@@ -1480,6 +1631,9 @@ enum class EDistributionVectorMirrorFlags : uint8_t
 # ========================================================================================= #
 */
 
+template <typename T>
+concept UObjectOrDerived = std::is_base_of_v<UObject, T>;
+
 // Class Core.Object
 // 0x0060
 class UObject
@@ -1500,26 +1654,22 @@ public:
 	class UObject*                                     ObjectArchetype;                               // 0x0058 (0x0008) [0x0000000000021003] (CPF_Edit | CPF_Const | CPF_Native | CPF_EditConst)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Object");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Object");
+        return uClassPointer;
+    }
 
 	static class TArray<class UObject*>* GObjObjects();
-
+	
 	bool IsValid() const;
 	std::string GetName();
 	std::string GetNameCPP();
 	std::string GetFullName();
 	class UObject* GetPackageObj();
-	template<typename T> static T* FindObject(const std::string& objectFullName)
+	template<UObjectOrDerived T> static T* FindObject(const std::string& objectFullName)
 	{
 		for (UObject* uObject : *UObject::GObjObjects())
 		{
@@ -1537,10 +1687,14 @@ public:
 	static class UClass* FindClass(const std::string& classFullName);
 	bool IsA(class UClass* uClass);
 	bool IsA(int32_t objInternalInteger);
-	template<typename T> bool IsA()
+	template<UObjectOrDerived T> bool IsA()
 	{
 		return IsA(T::StaticClass());
 	}
+    template <UObjectOrDerived T> T* AsA()
+    {
+        return IsA<T>() ? reinterpret_cast<T*>(this) : nullptr;
+    }
 
 	static struct FRotator RSmoothInterpTo(const struct FRotator& From, const struct FRotator& To, float Lambda, float DeltaTime);
 	static struct FVector VSmoothInterpTo(const struct FVector& From, const struct FVector& To, float Lambda, float DeltaTime);
@@ -1906,7 +2060,7 @@ public:
 	static int32_t FromHex(const class FString& Hex);
 	static uint64_t QMin(uint64_t A, uint64_t B);
 	static uint64_t QMax(uint64_t A, uint64_t B);
-	static uint64_t QSubtract(uint64_t A, uint64_t B);
+	static uint64_t QSubtractNoUnderflow(uint64_t A, uint64_t B);
 	static bool NotEqual_QWordInt(uint64_t A, int32_t B);
 	static bool EqualEqual_QWordInt(uint64_t A, int32_t B);
 	static uint64_t SubtractEqual_QWordQWord(uint64_t B, uint64_t& outA);
@@ -1974,17 +2128,13 @@ public:
 	uint8_t                                          UnknownData00[0x60];                          // 0x0060 (0x0060) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Config_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Config_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -1996,17 +2146,13 @@ public:
 	uint8_t                                          UnknownData00[0x60];                          // 0x0060 (0x0060) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ClassTupleCollection_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ClassTupleCollection_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -2018,17 +2164,13 @@ public:
 	uint8_t                                          UnknownData00[0x68];                          // 0x0060 (0x0068) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ClassTuple_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ClassTuple_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -2040,17 +2182,13 @@ public:
 	uint8_t                                          UnknownData00[0x20];                          // 0x0060 (0x0020) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.SubscriptionCollection_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.SubscriptionCollection_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -2062,17 +2200,13 @@ public:
 	uint8_t                                          UnknownData00[0xB0];                          // 0x0060 (0x00B0) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Instance_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Instance_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -2084,17 +2218,13 @@ public:
 	uint8_t                                          UnknownData00[0x18];                          // 0x0060 (0x0018) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Global_ORS");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Global_ORS");
+        return uClassPointer;
+    }
 
 };
 
@@ -2105,17 +2235,13 @@ class UUTF8 : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.UTF8");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.UTF8");
+        return uClassPointer;
+    }
 
 	static void DecodeInline(class TArray<uint8_t>& outInput, class FString& outOutput);
 	static class FString Decode(class TArray<uint8_t>& outInput);
@@ -2131,17 +2257,13 @@ public:
 	uint8_t                                          UnknownData00[0x30];                          // 0x0060 (0x0030) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.TextBuffer");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.TextBuffer");
+        return uClassPointer;
+    }
 
 };
 
@@ -2153,17 +2275,13 @@ public:
 	struct FPointer                                    VfTable_FExec;                                 // 0x0060 (0x0008) [0x0000000000801002] (CPF_Const | CPF_Native | CPF_NoExport)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Subsystem");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Subsystem");
+        return uClassPointer;
+    }
 
 };
 
@@ -2194,17 +2312,13 @@ public:
 	class FString                                      TextureFileCacheExtension;                     // 0x0150 (0x0010) [0x0000000000404000] (CPF_Config | CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.System");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.System");
+        return uClassPointer;
+    }
 
 };
 
@@ -2216,17 +2330,13 @@ public:
 	struct FScriptDelegate                             __SubscriberCallback__Delegate;                // 0x0060 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Subscription");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Subscription");
+        return uClassPointer;
+    }
 
 	static void __Subscription__TriggerAll_0x1(class USubscription* S);
 	static class USubscription* GetNone();
@@ -2246,17 +2356,13 @@ public:
 	uint8_t                                          UnknownData00[0x10];                          // 0x0060 (0x0010) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.PropertyChangeDispatcher");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.PropertyChangeDispatcher");
+        return uClassPointer;
+    }
 
 };
 
@@ -2268,17 +2374,13 @@ public:
 	uint8_t                                          UnknownData00[0xB8];                          // 0x0060 (0x00B8) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.PackageMap");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.PackageMap");
+        return uClassPointer;
+    }
 
 };
 
@@ -2289,17 +2391,13 @@ class UObjectUtil : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ObjectUtil");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ObjectUtil");
+        return uClassPointer;
+    }
 
 	static class UClass* FindClass(const class FName& ClassName);
 	static void ClearNaNValues(class UObject* InObject);
@@ -2318,17 +2416,13 @@ public:
 	uint8_t                                          UnknownData00[0x10];                          // 0x0060 (0x0010) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ObjectSerializer");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ObjectSerializer");
+        return uClassPointer;
+    }
 
 };
 
@@ -2340,17 +2434,13 @@ public:
 	uint8_t                                          UnknownData00[0x8];                            // 0x0060 (0x0008) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ObjectRedirector");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ObjectRedirector");
+        return uClassPointer;
+    }
 
 };
 
@@ -2362,17 +2452,13 @@ public:
 	uint8_t                                          UnknownData00[0x50];                          // 0x0060 (0x0050) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.MetaData");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.MetaData");
+        return uClassPointer;
+    }
 
 };
 
@@ -2384,17 +2470,13 @@ public:
 	uint8_t                                          UnknownData00[0x188];                        // 0x0060 (0x0188) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Linker");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Linker");
+        return uClassPointer;
+    }
 
 };
 
@@ -2406,17 +2488,13 @@ public:
 	uint8_t                                          UnknownData00[0xC0];                          // 0x01E8 (0x00C0) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.LinkerSave");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.LinkerSave");
+        return uClassPointer;
+    }
 
 };
 
@@ -2428,17 +2506,13 @@ public:
 	uint8_t                                          UnknownData00[0x628];                        // 0x01E8 (0x0628) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.LinkerLoad");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.LinkerLoad");
+        return uClassPointer;
+    }
 
 };
 
@@ -2449,17 +2523,13 @@ class UInterface : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Interface");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Interface");
+        return uClassPointer;
+    }
 
 };
 
@@ -2470,17 +2540,13 @@ class UFileSystem : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.FileSystem");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.FileSystem");
+        return uClassPointer;
+    }
 
 	static bool IsCookedBuild();
 	static void CloseLogFile();
@@ -2506,21 +2572,17 @@ public:
 class UField : public UObject
 {
 public:
-	class UField* Next; // 0x0060 (0x0008)
-	uint8_t UnknownData00[0x8];// 0x0068 (0x0008) DYNAMIC FIELD PADDING
+	class UField* Next;           // 0x0060 (0x0008)
+	uint8_t UnknownData00[0x8];   // 0x0068 (0x0008) DYNAMIC FIELD PADDING
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Field");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Field");
+        return uClassPointer;
+    }
 
 };
 
@@ -2529,26 +2591,22 @@ public:
 class UStruct : public UField
 {
 public:
-	uint8_t UnknownData00[0x10];// 0x0070 (0x0010) DYNAMIC FIELD PADDING
-	class UField* SuperField; // 0x0080 (0x0008)
-	class UField* Children; // 0x0088 (0x0008)
-	int32_t PropertySize; // 0x0090 (0x0004)
-	uint8_t UnknownData01[0x1C];// 0x0094 (0x001C) DYNAMIC FIELD PADDING
-	int32_t MinAlignment; // 0x00B0 (0x0004)
-	uint8_t UnknownData02[0x7C];// 0x00B4 (0x007C) DYNAMIC FIELD PADDING
+	uint8_t UnknownData00[0x10];  // 0x0070 (0x0010) DYNAMIC FIELD PADDING
+	class UField* SuperField;     // 0x0080 (0x0008)
+	class UField* Children;       // 0x0088 (0x0008)
+	int32_t PropertySize;         // 0x0090 (0x0004)
+	uint8_t UnknownData01[0x1C];  // 0x0094 (0x001C) DYNAMIC FIELD PADDING
+	int32_t MinAlignment;         // 0x00B0 (0x0004)
+	uint8_t UnknownData02[0x7C];  // 0x00B4 (0x007C) DYNAMIC FIELD PADDING
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Struct");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Struct");
+        return uClassPointer;
+    }
 
 };
 
@@ -2560,42 +2618,46 @@ public:
 	uint8_t                                          UnknownData00[0x28];                          // 0x0130 (0x0028) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ScriptStruct");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ScriptStruct");
+        return uClassPointer;
+    }
 
 };
+
+class UStructProperty;
 
 // Class Core.Function
 // 0x0030 (0x0130 - 0x0160)
 class UFunction : public UStruct
 {
 public:
-	uint64_t FunctionFlags; // 0x0130 (0x0008)
-	uint16_t iNative; // 0x0138 (0x0002)
-	uint8_t UnknownData00[0x26];// 0x013A (0x0026) DYNAMIC FIELD PADDING
+	uint64_t FunctionFlags;       // 0x0130 (0x0008)
+	uint16_t iNative;             // 0x0138 (0x0002)
+	uint16_t RepOffset;           // 0x013A (0x0002)
+	class FName FriendlyName;     // 0x013C (0x0008)
+	uint8_t OperPrecedence;       // 0x0144 (0x0001)
+	uint8_t NumParms;             // 0x0145 (0x0001)
+	uint16_t ParmsSize;           // 0x0146 (0x0002)
+	uint16_t ReturnValueOffset;   // 0x0148 (0x0002)
+	uint8_t UnknownData00[0x6];   // 0x014A (0x0006) DYNAMIC FIELD PADDING
+	UStructProperty* FirstStructWithDefaults;// 0x0150 (0x0008)
+	void* Func;                   // 0x0158 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Function");
-		}
+            uClassPointer = UObject::FindClass("Class Core.Function");
+        return uClassPointer;
+    }
 
-		return uClassPointer;
-	};
-
+	static bool                                        initialized;
+	static std::unordered_map<std::string, UFunction*> functionCache;
 	static UFunction* FindFunction(const std::string& functionFullName);
 };
 
@@ -2604,25 +2666,21 @@ public:
 class UProperty : public UField
 {
 public:
-	int32_t ArrayDim; // 0x0070 (0x0004)
-	int32_t ElementSize; // 0x0074 (0x0004)
-	uint64_t PropertyFlags; // 0x0078 (0x0008)
-	uint8_t UnknownData00[0x18];// 0x0080 (0x0018) DYNAMIC FIELD PADDING
-	int32_t Offset; // 0x0098 (0x0004)
-	uint8_t UnknownData01[0x2C];// 0x009C (0x002C) DYNAMIC FIELD PADDING
+	int32_t ArrayDim;             // 0x0070 (0x0004)
+	int32_t ElementSize;          // 0x0074 (0x0004)
+	uint64_t PropertyFlags;       // 0x0078 (0x0008)
+	uint8_t UnknownData00[0x18];  // 0x0080 (0x0018) DYNAMIC FIELD PADDING
+	int32_t Offset;               // 0x0098 (0x0004)
+	uint8_t UnknownData01[0x2C];  // 0x009C (0x002C) DYNAMIC FIELD PADDING
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Property");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Property");
+        return uClassPointer;
+    }
 
 };
 
@@ -2631,20 +2689,16 @@ public:
 class UStructProperty : public UProperty
 {
 public:
-	class UStruct* Struct; // 0x00C8 (0x0008)
+	class UStruct* Struct;        // 0x00C8 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.StructProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.StructProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2655,17 +2709,13 @@ class UStrProperty : public UProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.StrProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.StrProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2676,17 +2726,13 @@ class UQWordProperty : public UProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.QWordProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.QWordProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2695,21 +2741,17 @@ public:
 class UObjectProperty : public UProperty
 {
 public:
-	class UClass* PropertyClass; // 0x00C8 (0x0008)
-	uint8_t UnknownData00[0x8];// 0x00D0 (0x0008) DYNAMIC FIELD PADDING
+	class UClass* PropertyClass;  // 0x00C8 (0x0008)
+	uint8_t UnknownData00[0x8];   // 0x00D0 (0x0008) DYNAMIC FIELD PADDING
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ObjectProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ObjectProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2720,17 +2762,13 @@ class UComponentProperty : public UObjectProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ComponentProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ComponentProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2739,20 +2777,16 @@ public:
 class UClassProperty : public UObjectProperty
 {
 public:
-	class UClass* MetaClass; // 0x00D8 (0x0008)
+	class UClass* MetaClass;      // 0x00D8 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ClassProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ClassProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2763,17 +2797,13 @@ class UNameProperty : public UProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.NameProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.NameProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2782,21 +2812,17 @@ public:
 class UMapProperty : public UProperty
 {
 public:
-	class UProperty* Key; // 0x00C8 (0x0008)
-	class UProperty* Value; // 0x00D0 (0x0008)
+	class UProperty* Key;         // 0x00C8 (0x0008)
+	class UProperty* Value;       // 0x00D0 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.MapProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.MapProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2807,17 +2833,13 @@ class UIntProperty : public UProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.IntProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.IntProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2827,20 +2849,16 @@ class UInterfaceProperty : public UProperty
 {
 public:
 	class UClass* InterfaceClass; // 0x00C8 (0x0008)
-	uint8_t UnknownData00[0x8];// 0x00D0 (0x0008) DYNAMIC FIELD PADDING
+	uint8_t UnknownData00[0x8];   // 0x00D0 (0x0008) DYNAMIC FIELD PADDING
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.InterfaceProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.InterfaceProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2851,17 +2869,13 @@ class UFloatProperty : public UProperty
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.FloatProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.FloatProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2873,17 +2887,13 @@ public:
 	uint8_t                                          UnknownData00[0x10];                          // 0x00C8 (0x0010) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.DelegateProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.DelegateProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2892,20 +2902,16 @@ public:
 class UByteProperty : public UProperty
 {
 public:
-	class UEnum* Enum; // 0x00C8 (0x0008)
+	class UEnum* Enum;            // 0x00C8 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ByteProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ByteProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2914,20 +2920,16 @@ public:
 class UBoolProperty : public UProperty
 {
 public:
-	uint32_t BitMask; // 0x00C8 (0x0008)
+	uint32_t BitMask;             // 0x00C8 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.BoolProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.BoolProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2936,20 +2938,16 @@ public:
 class UArrayProperty : public UProperty
 {
 public:
-	class UProperty* Inner; // 0x00C8 (0x0008)
+	class UProperty* Inner;       // 0x00C8 (0x0008)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ArrayProperty");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ArrayProperty");
+        return uClassPointer;
+    }
 
 };
 
@@ -2958,20 +2956,16 @@ public:
 class UEnum : public UField
 {
 public:
-	class TArray<class FName> Names; // 0x0070 (0x0010)
+	class TArray<class FName> Names;// 0x0070 (0x0010)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Enum");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Enum");
+        return uClassPointer;
+    }
 
 };
 
@@ -2980,20 +2974,16 @@ public:
 class UConst : public UField
 {
 public:
-	class FString Value; // 0x0070 (0x0010)
+	class FString Value;          // 0x0070 (0x0010)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Const");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Const");
+        return uClassPointer;
+    }
 
 };
 
@@ -3057,87 +3047,94 @@ public:
 	uint32_t                                           ChatBan : 1;                                   // 0x006C (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
 	uint32_t                                           BacktraceCrashDumps : 1;                       // 0x006C (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
 	uint32_t                                           SpotifyButton : 1;                             // 0x006C (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
-	uint32_t                                           SeasonRewards : 1;                             // 0x0070 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
-	uint32_t                                           FaceIt : 1;                                    // 0x0070 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
-	uint32_t                                           KnockOut : 1;                                  // 0x0070 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
-	uint32_t                                           OnlinePlayerTitles : 1;                        // 0x0070 (0x0004) [0x0000000040000000] [0x00000010] (CPF_DataBinding)
-	uint32_t                                           RestrictByRegion : 1;                          // 0x0070 (0x0004) [0x0000000040000000] [0x00000020] (CPF_DataBinding)
-	uint32_t                                           FirstTimeExperience : 1;                       // 0x0070 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
-	uint32_t                                           RLBot : 1;                                     // 0x0070 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
-	uint32_t                                           UserBugReport : 1;                             // 0x0070 (0x0004) [0x0000000040000000] [0x00000200] (CPF_DataBinding)
-	uint32_t                                           SteamInput : 1;                                // 0x0070 (0x0004) [0x0000000040000000] [0x00000400] (CPF_DataBinding)
-	uint32_t                                           ReplayFXControls : 1;                          // 0x0070 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
-	uint32_t                                           ESportsShop : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x00010000] (CPF_DataBinding)
-	uint32_t                                           MatchHistory : 1;                              // 0x0070 (0x0004) [0x0000000040000000] [0x00020000] (CPF_DataBinding)
-	uint32_t                                           DynamicRangeAudioSettings : 1;                 // 0x0070 (0x0004) [0x0000000040000000] [0x00100000] (CPF_DataBinding)
-	uint32_t                                           QuickPlay : 1;                                 // 0x0070 (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
-	uint32_t                                           NewsPanelV2 : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
-	uint32_t                                           Blueprints : 1;                                // 0x0070 (0x0004) [0x0000000040000000] [0x00800000] (CPF_DataBinding)
-	uint32_t                                           RocketBucks : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x02000000] (CPF_DataBinding)
-	uint32_t                                           Tritip : 1;                                    // 0x0070 (0x0004) [0x0000000040000000] [0x08000000] (CPF_DataBinding)
-	uint32_t                                           DiscordRichPresence : 1;                       // 0x0070 (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
-	uint32_t                                           SupportACreator : 1;                           // 0x0070 (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
-	uint32_t                                           CinematicIntro : 1;                            // 0x0070 (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
-	uint32_t                                           TinyCrowd : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
-	uint32_t                                           CrumbTrail : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
-	uint32_t                                           EpicGameStoreBuild : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
-	uint32_t                                           XPGatedPlaylists : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
-	uint32_t                                           TradeInV2 : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x00000020] (CPF_DataBinding)
-	uint32_t                                           Football : 1;                                  // 0x0074 (0x0004) [0x0000000040000000] [0x00000040] (CPF_DataBinding)
-	uint32_t                                           RumbleSelection : 1;                           // 0x0074 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
-	uint32_t                                           UndersizedParty : 1;                           // 0x0074 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
-	uint32_t                                           StreamerSafeAudio : 1;                         // 0x0074 (0x0004) [0x0000000040000000] [0x00000200] (CPF_DataBinding)
-	uint32_t                                           FreeplayCommands : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00000400] (CPF_DataBinding)
-	uint32_t                                           Rumble_BM : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x00000800] (CPF_DataBinding)
-	uint32_t                                           PlayerReportingV2 : 1;                         // 0x0074 (0x0004) [0x0000000040000000] [0x00001000] (CPF_DataBinding)
-	uint32_t                                           BlogScheduling : 1;                            // 0x0074 (0x0004) [0x0000000040000000] [0x00002000] (CPF_DataBinding)
-	uint32_t                                           EOSVoice : 1;                                  // 0x0074 (0x0004) [0x0000000040000000] [0x00004000] (CPF_DataBinding)
-	uint32_t                                           QuickPostMatchRequeue : 1;                     // 0x0074 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
-	uint32_t                                           TrainingNavigation : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x00040000] (CPF_DataBinding)
-	uint32_t                                           TrainingManipulation : 1;                      // 0x0074 (0x0004) [0x0000000040000000] [0x00080000] (CPF_DataBinding)
-	uint32_t                                           FilterByColor : 1;                             // 0x0074 (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
-	uint32_t                                           Scoreboard : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
-	uint32_t                                           DynamicMapEvents : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00800000] (CPF_DataBinding)
-	uint32_t                                           NameplateBoost : 1;                            // 0x0074 (0x0004) [0x0000000040000000] [0x02000000] (CPF_DataBinding)
-	uint32_t                                           EOSGameClips : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
-	uint32_t                                           DynamicLogos : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x08000000] (CPF_DataBinding)
-	uint32_t                                           XETagging : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x10000000] (CPF_DataBinding)
-	uint32_t                                           PlayMenuV4 : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
-	uint32_t                                           DemoUpgrades : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
-	uint32_t                                           QuickChatTimeStamp : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
-	uint32_t                                           SoccarPong : 1;                                // 0x0078 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
-	uint32_t                                           OnlineFreeplay : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
-	uint32_t                                           MatchmakingSubRegion : 1;                      // 0x0078 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
-	uint32_t                                           CrossbarSFX : 1;                               // 0x0078 (0x0004) [0x0000000040000000] [0x00000010] (CPF_DataBinding)
-	uint32_t                                           RugbyIteration : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00000020] (CPF_DataBinding)
-	uint32_t                                           ChallengesV2 : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
-	uint32_t                                           PossessionExpanded : 1;                        // 0x0078 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
-	uint32_t                                           KeepUp : 1;                                    // 0x0078 (0x0004) [0x0000000040000000] [0x00000800] (CPF_DataBinding)
-	uint32_t                                           RocketPassUpgrades : 1;                        // 0x0078 (0x0004) [0x0000000040000000] [0x00002000] (CPF_DataBinding)
-	uint32_t                                           PentathlonTournaments : 1;                     // 0x0078 (0x0004) [0x0000000040000000] [0x00004000] (CPF_DataBinding)
-	uint32_t                                           DemolishUpdates : 1;                           // 0x0078 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
-	uint32_t                                           ViralItem : 1;                                 // 0x0078 (0x0004) [0x0000000040000000] [0x00010000] (CPF_DataBinding)
-	uint32_t                                           ThankYouMessage : 1;                           // 0x0078 (0x0004) [0x0000000040000000] [0x00020000] (CPF_DataBinding)
-	uint32_t                                           AttackerDemoFX : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00040000] (CPF_DataBinding)
-	uint32_t                                           NewDriverChallengesV2 : 1;                     // 0x0078 (0x0004) [0x0000000040000000] [0x00080000] (CPF_DataBinding)
-	uint32_t                                           TextModeration : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
-	uint32_t                                           FilterToggle : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x00800000] (CPF_DataBinding)
-	uint32_t                                           DdosPrevention : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x01000000] (CPF_DataBinding)
-	uint32_t                                           FastFreeplay : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
-	uint8_t                                          UnknownData01[0x4];                            // 0x007C (0x0004) MISSED OFFSET
+	uint32_t                                           SeasonRewards : 1;                             // 0x0070 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           FaceIt : 1;                                    // 0x0070 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
+	uint32_t                                           KnockOut : 1;                                  // 0x0070 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           OnlinePlayerTitles : 1;                        // 0x0070 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
+	uint32_t                                           RestrictByRegion : 1;                          // 0x0070 (0x0004) [0x0000000040000000] [0x00000010] (CPF_DataBinding)
+	uint32_t                                           FirstTimeExperience : 1;                       // 0x0070 (0x0004) [0x0000000040000000] [0x00000040] (CPF_DataBinding)
+	uint32_t                                           RLBot : 1;                                     // 0x0070 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
+	uint32_t                                           UserBugReport : 1;                             // 0x0070 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
+	uint32_t                                           SteamInput : 1;                                // 0x0070 (0x0004) [0x0000000040000000] [0x00000200] (CPF_DataBinding)
+	uint32_t                                           ReplayFXControls : 1;                          // 0x0070 (0x0004) [0x0000000040000000] [0x00004000] (CPF_DataBinding)
+	uint32_t                                           ESportsShop : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
+	uint32_t                                           MatchHistory : 1;                              // 0x0070 (0x0004) [0x0000000040000000] [0x00010000] (CPF_DataBinding)
+	uint32_t                                           DynamicRangeAudioSettings : 1;                 // 0x0070 (0x0004) [0x0000000040000000] [0x00080000] (CPF_DataBinding)
+	uint32_t                                           QuickPlay : 1;                                 // 0x0070 (0x0004) [0x0000000040000000] [0x00100000] (CPF_DataBinding)
+	uint32_t                                           NewsPanelV2 : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
+	uint32_t                                           Blueprints : 1;                                // 0x0070 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
+	uint32_t                                           RocketBucks : 1;                               // 0x0070 (0x0004) [0x0000000040000000] [0x01000000] (CPF_DataBinding)
+	uint32_t                                           Tritip : 1;                                    // 0x0070 (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
+	uint32_t                                           DiscordRichPresence : 1;                       // 0x0070 (0x0004) [0x0000000040000000] [0x10000000] (CPF_DataBinding)
+	uint32_t                                           SupportACreator : 1;                           // 0x0070 (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
+	uint32_t                                           CinematicIntro : 1;                            // 0x0070 (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
+	uint32_t                                           TinyCrowd : 1;                                 // 0x0070 (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
+	uint32_t                                           CrumbTrail : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           EpicGameStoreBuild : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
+	uint32_t                                           XPGatedPlaylists : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           TradeInV2 : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x00000010] (CPF_DataBinding)
+	uint32_t                                           Football : 1;                                  // 0x0074 (0x0004) [0x0000000040000000] [0x00000020] (CPF_DataBinding)
+	uint32_t                                           RumbleSelection : 1;                           // 0x0074 (0x0004) [0x0000000040000000] [0x00000040] (CPF_DataBinding)
+	uint32_t                                           UndersizedParty : 1;                           // 0x0074 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
+	uint32_t                                           StreamerSafeAudio : 1;                         // 0x0074 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
+	uint32_t                                           FreeplayCommands : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00000200] (CPF_DataBinding)
+	uint32_t                                           Rumble_BM : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x00000400] (CPF_DataBinding)
+	uint32_t                                           PlayerReportingV2 : 1;                         // 0x0074 (0x0004) [0x0000000040000000] [0x00000800] (CPF_DataBinding)
+	uint32_t                                           EOSVoice : 1;                                  // 0x0074 (0x0004) [0x0000000040000000] [0x00002000] (CPF_DataBinding)
+	uint32_t                                           QuickPostMatchRequeue : 1;                     // 0x0074 (0x0004) [0x0000000040000000] [0x00004000] (CPF_DataBinding)
+	uint32_t                                           TrainingNavigation : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x00020000] (CPF_DataBinding)
+	uint32_t                                           TrainingManipulation : 1;                      // 0x0074 (0x0004) [0x0000000040000000] [0x00040000] (CPF_DataBinding)
+	uint32_t                                           FilterByColor : 1;                             // 0x0074 (0x0004) [0x0000000040000000] [0x00100000] (CPF_DataBinding)
+	uint32_t                                           Scoreboard : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
+	uint32_t                                           DynamicMapEvents : 1;                          // 0x0074 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
+	uint32_t                                           NameplateBoost : 1;                            // 0x0074 (0x0004) [0x0000000040000000] [0x01000000] (CPF_DataBinding)
+	uint32_t                                           EOSGameClips : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x02000000] (CPF_DataBinding)
+	uint32_t                                           DynamicLogos : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
+	uint32_t                                           XETagging : 1;                                 // 0x0074 (0x0004) [0x0000000040000000] [0x08000000] (CPF_DataBinding)
+	uint32_t                                           PlayMenuV4 : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x10000000] (CPF_DataBinding)
+	uint32_t                                           DemoUpgrades : 1;                              // 0x0074 (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
+	uint32_t                                           QuickChatTimeStamp : 1;                        // 0x0074 (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
+	uint32_t                                           SoccarPong : 1;                                // 0x0074 (0x0004) [0x0000000040000000] [0x80000000] (CPF_DataBinding)
+	uint32_t                                           OnlineFreeplay : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           MatchmakingSubRegion : 1;                      // 0x0078 (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           CrossbarSFX : 1;                               // 0x0078 (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
+	uint32_t                                           RugbyIteration : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00000010] (CPF_DataBinding)
+	uint32_t                                           ChallengesV2 : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x00000040] (CPF_DataBinding)
+	uint32_t                                           PossessionExpanded : 1;                        // 0x0078 (0x0004) [0x0000000040000000] [0x00000080] (CPF_DataBinding)
+	uint32_t                                           TargetFind : 1;                                // 0x0078 (0x0004) [0x0000000040000000] [0x00000100] (CPF_DataBinding)
+	uint32_t                                           KeepUp : 1;                                    // 0x0078 (0x0004) [0x0000000040000000] [0x00000400] (CPF_DataBinding)
+	uint32_t                                           RocketPassUpgrades : 1;                        // 0x0078 (0x0004) [0x0000000040000000] [0x00001000] (CPF_DataBinding)
+	uint32_t                                           PentathlonTournaments : 1;                     // 0x0078 (0x0004) [0x0000000040000000] [0x00002000] (CPF_DataBinding)
+	uint32_t                                           DemolishUpdates : 1;                           // 0x0078 (0x0004) [0x0000000040000000] [0x00004000] (CPF_DataBinding)
+	uint32_t                                           ViralItem : 1;                                 // 0x0078 (0x0004) [0x0000000040000000] [0x00008000] (CPF_DataBinding)
+	uint32_t                                           ThankYouMessage : 1;                           // 0x0078 (0x0004) [0x0000000040000000] [0x00010000] (CPF_DataBinding)
+	uint32_t                                           AttackerDemoFX : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00020000] (CPF_DataBinding)
+	uint32_t                                           NewDriverChallengesV2 : 1;                     // 0x0078 (0x0004) [0x0000000040000000] [0x00040000] (CPF_DataBinding)
+	uint32_t                                           TextModeration : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00200000] (CPF_DataBinding)
+	uint32_t                                           FilterToggle : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x00400000] (CPF_DataBinding)
+	uint32_t                                           DdosPrevention : 1;                            // 0x0078 (0x0004) [0x0000000040000000] [0x00800000] (CPF_DataBinding)
+	uint32_t                                           OunceEnhancements : 1;                         // 0x0078 (0x0004) [0x0000000040000000] [0x01000000] (CPF_DataBinding)
+	uint32_t                                           FastFreeplay : 1;                              // 0x0078 (0x0004) [0x0000000040000000] [0x02000000] (CPF_DataBinding)
+	uint32_t                                           MatchAdminMutator : 1;                         // 0x0078 (0x0004) [0x0000000040000000] [0x04000000] (CPF_DataBinding)
+	uint32_t                                           Thistle : 1;                                   // 0x0078 (0x0004) [0x0000000040000000] [0x08000000] (CPF_DataBinding)
+	uint32_t                                           DemoFXMutator : 1;                             // 0x0078 (0x0004) [0x0000000040000000] [0x10000000] (CPF_DataBinding)
+	uint32_t                                           OffProdHandling : 1;                           // 0x0078 (0x0004) [0x0000000040000000] [0x20000000] (CPF_DataBinding)
+	uint32_t                                           CustomTrainingSettings : 1;                    // 0x0078 (0x0004) [0x0000000040000000] [0x40000000] (CPF_DataBinding)
+	uint32_t                                           FlipResetIndicator : 1;                        // 0x007C (0x0004) [0x0000000040000000] [0x00000001] (CPF_DataBinding)
+	uint32_t                                           NewsOverhaul : 1;                              // 0x007C (0x0004) [0x0000000040000000] [0x00000002] (CPF_DataBinding)
+	uint32_t                                           QueueMenuChanges : 1;                          // 0x007C (0x0004) [0x0000000040000000] [0x00000004] (CPF_DataBinding)
+	uint32_t                                           VisibleMMR : 1;                                // 0x007C (0x0004) [0x0000000040000000] [0x00000008] (CPF_DataBinding)
+	uint32_t                                           OverrideBoostSound : 1;                        // 0x007C (0x0004) [0x0000000040000000] [0x00000020] (CPF_DataBinding)
+	uint32_t                                           SettingsExport : 1;                            // 0x007C (0x0004) [0x0000000040000000] [0x00000040] (CPF_DataBinding)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.FeatureSystem");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.FeatureSystem");
+        return uClassPointer;
+    }
 
 };
 
@@ -3160,17 +3157,13 @@ public:
 	class TArray<class FString>                        ValidGameNames;                                // 0x00A8 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Factory");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Factory");
+        return uClassPointer;
+    }
 
 };
 
@@ -3181,17 +3174,13 @@ class UTextBufferFactory : public UFactory
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.TextBufferFactory");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.TextBufferFactory");
+        return uClassPointer;
+    }
 
 };
 
@@ -3206,17 +3195,13 @@ public:
 	uint8_t                                          UnknownData01[0x10];                          // 0x0088 (0x0010) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Exporter");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Exporter");
+        return uClassPointer;
+    }
 
 };
 
@@ -3228,17 +3213,13 @@ public:
 	class FString                                      LocalizationKey;                               // 0x0060 (0x0010) [0x0000000000400002] (CPF_Const | CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ErrorType");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ErrorType");
+        return uClassPointer;
+    }
 
 	class UError* CreateError(const class FString& optionalInErrorMessage, int32_t optionalInErrorCode);
 	class FString GetLocalizedMessage();
@@ -3253,17 +3234,13 @@ public:
 	class FString                                      LocalizationSection;                           // 0x0070 (0x0010) [0x0000000000400003] (CPF_Edit | CPF_Const | CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ErrorList");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ErrorList");
+        return uClassPointer;
+    }
 
 	static class UErrorType* GetErrorType(const class FName& Error);
 };
@@ -3277,17 +3254,13 @@ public:
 	class UErrorType*                                  Remove_OutOfBounds;                            // 0x0088 (0x0008) [0x0000000000000002] (CPF_Const)   
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ArrayErrors");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ArrayErrors");
+        return uClassPointer;
+    }
 
 };
 
@@ -3302,17 +3275,13 @@ public:
 	class FName                                        RetryKey;                                      // 0x007C (0x0008) [0x0000000000002002] (CPF_Const | CPF_Transient)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Error");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Error");
+        return uClassPointer;
+    }
 
 	class FString GetDebugMessage();
 	class FString GetLocalizedMessage();
@@ -3327,17 +3296,13 @@ public:
 	struct FScriptDelegate                             __PlaceholderDelegate__Delegate;               // 0x0070 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.DelegateTracker");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.DelegateTracker");
+        return uClassPointer;
+    }
 
 	struct FScriptDelegate RemoveDelegate(int32_t CallbackId);
 	int32_t AddDelegate(const struct FScriptDelegate& Callback);
@@ -3362,17 +3327,13 @@ public:
 	struct FScriptDelegate                             __LogFunc__Delegate;                           // 0x00A8 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.DebugDrawer");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.DebugDrawer");
+        return uClassPointer;
+    }
 
 	void Reset();
 	void PrintText(const class FString& Text, const struct FColor& optionalInColor);
@@ -3395,17 +3356,13 @@ class UCompression : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Compression");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Compression");
+        return uClassPointer;
+    }
 
 	static bool ZLibCompress(class TArray<uint8_t>& outUncompressed, class TArray<uint8_t>& outOutCompressed);
 };
@@ -3419,17 +3376,13 @@ public:
 	class FName                                        TemplateName;                                  // 0x0068 (0x0008) [0x0000000000001002] (CPF_Const | CPF_Native)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Component");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Component");
+        return uClassPointer;
+    }
 
 };
 
@@ -3441,17 +3394,13 @@ public:
 	struct FMap_Mirror                                 Map;                                           // 0x0070 (0x0050) [0x0000000000001002] (CPF_Const | CPF_Native)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.StringObjectMap");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.StringObjectMap");
+        return uClassPointer;
+    }
 
 	bool Contains(const class FString& Key);
 	void Remove(const class FString& Key);
@@ -3471,17 +3420,13 @@ public:
 	struct FScriptDelegate                             __PairCallback__Delegate;                      // 0x00C0 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.StringMap");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.StringMap");
+        return uClassPointer;
+    }
 
 	void ForEach(const struct FScriptDelegate& Callback);
 	void Append(class UStringMap* Other);
@@ -3520,17 +3465,13 @@ public:
 	struct FScriptDelegate                             __ObjectChangeCallback__Delegate;              // 0x01C8 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ObjectProvider");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ObjectProvider");
+        return uClassPointer;
+    }
 
 	void SetParent(class UObjectProvider* InParent);
 	void RemoveProxy(class UObjectProvider* InProxy);
@@ -3573,17 +3514,13 @@ public:
 	uint32_t                                           bIsDirty : 1;                                  // 0x0078 (0x0004) [0x0000000000000000] [0x00000002] 
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.DistributionVector");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.DistributionVector");
+        return uClassPointer;
+    }
 
 	struct FVector GetVectorValue(float optionalF, int32_t optionalLastExtreme);
 };
@@ -3598,17 +3535,13 @@ public:
 	uint32_t                                           bIsDirty : 1;                                  // 0x0078 (0x0004) [0x0000000000000000] [0x00000002] 
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.DistributionFloat");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.DistributionFloat");
+        return uClassPointer;
+    }
 
 	float GetFloatValue(float optionalF);
 };
@@ -3630,17 +3563,13 @@ public:
 	uint32_t                                           ShowErrorCount : 1;                            // 0x00B0 (0x0004) [0x0000000000000000] [0x00000010] 
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Commandlet");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Commandlet");
+        return uClassPointer;
+    }
 
 	int32_t eventMain(const class FString& Params);
 };
@@ -3653,17 +3582,13 @@ public:
 	uint8_t                                          UnknownData00[0x4];                            // 0x00B4 (0x0004) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.HelpCommandlet");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.HelpCommandlet");
+        return uClassPointer;
+    }
 
 	int32_t eventMain(const class FString& Params);
 };
@@ -3676,17 +3601,13 @@ public:
 	struct FPointer                                    BreadcrumbInstance;                            // 0x0060 (0x0008) [0x0000000000001000] (CPF_Native)  
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Breadcrumbs");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Breadcrumbs");
+        return uClassPointer;
+    }
 
 	void BreadcrumbFloat(const class FString& Category, float Value);
 	void BreadcrumbString(const class FString& Category, const class FString& Value);
@@ -3699,17 +3620,13 @@ class UBase64 : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Base64");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Base64");
+        return uClassPointer;
+    }
 
 	static class TArray<uint8_t> PadAndDecodeString(const class FString& Input);
 	static void DecodeStringInline(const class FString& Input, class TArray<uint8_t>& outOutput);
@@ -3733,17 +3650,13 @@ public:
 	class TArray<struct FScriptWarning>                ScriptWarnings;                                // 0x0090 (0x0010) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.AutomationTest");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.AutomationTest");
+        return uClassPointer;
+    }
 
 };
 
@@ -3762,17 +3675,13 @@ public:
 	struct FScriptDelegate                             __EventDisposed__Delegate;                     // 0x00B8 (0x0018) [0x0000000000400000] (CPF_NeedCtorLink)
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.AsyncTask");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.AsyncTask");
+        return uClassPointer;
+    }
 
 	void QueCallbacks();
 	static class UAsyncTask* CreateError(class UError* InError);
@@ -3802,17 +3711,13 @@ class UAsyncResult : public UAsyncTask
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.AsyncResult");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.AsyncResult");
+        return uClassPointer;
+    }
 
 };
 
@@ -3823,17 +3728,13 @@ class U_Types_Core : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core._Types_Core");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core._Types_Core");
+        return uClassPointer;
+    }
 
 };
 
@@ -3845,17 +3746,13 @@ public:
 	uint8_t                                          UnknownData00[0x60];                          // 0x0130 (0x0060) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.State");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.State");
+        return uClassPointer;
+    }
 
 };
 
@@ -3867,17 +3764,13 @@ public:
 	uint8_t                                          UnknownData00[0xE8];                          // 0x0060 (0x00E8) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Package");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Package");
+        return uClassPointer;
+    }
 
 };
 
@@ -3889,17 +3782,13 @@ public:
 	uint8_t                                          UnknownData00[0x228];                        // 0x0190 (0x0228) MISSED OFFSET
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.Class");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.Class");
+        return uClassPointer;
+    }
 
 };
 
@@ -3913,17 +3802,13 @@ public:
 	class UAsyncTask*                                  Parent;                                        // 0x0068 (0x0008) [0x0000000000000000]               
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.__AsyncTask__All_0x1");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.__AsyncTask__All_0x1");
+        return uClassPointer;
+    }
 
 	void __AsyncTask__All_0x1();
 };
@@ -3935,17 +3820,13 @@ class U_LoggingDoc : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core._LoggingDoc");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core._LoggingDoc");
+        return uClassPointer;
+    }
 
 	static void TestSpecialLogging();
 };
@@ -3957,17 +3838,13 @@ class U_Types_Generated : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core._Types_Generated");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core._Types_Generated");
+        return uClassPointer;
+    }
 
 };
 
@@ -3978,17 +3855,13 @@ class UArrayFuncs : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.ArrayFuncs");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.ArrayFuncs");
+        return uClassPointer;
+    }
 
 	static void GetRandomElement();
 	static void ShuffleArray();
@@ -4001,17 +3874,13 @@ class UIDisposable : public UInterface
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.IDisposable");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.IDisposable");
+        return uClassPointer;
+    }
 
 	void eventDispose();
 };
@@ -4023,17 +3892,13 @@ class URotatorConversions : public UObject
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.RotatorConversions");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.RotatorConversions");
+        return uClassPointer;
+    }
 
 	static struct FRotatorRadians GetAsRadians(const struct FRotator& InRotator);
 	static struct FRotatorDegrees GetAsDegrees(const struct FRotator& InRotator);
@@ -4046,17 +3911,13 @@ class UTAsyncResult : public UAsyncTask
 public:
 
 public:
-	static UClass* StaticClass()
-	{
+    static UClass* StaticClass()
+    {
 		static UClass* uClassPointer = nullptr;
-
 		if (!uClassPointer)
-		{
-			uClassPointer = UObject::FindClass("Class Core.TAsyncResult");
-		}
-
-		return uClassPointer;
-	};
+            uClassPointer = UObject::FindClass("Class Core.TAsyncResult");
+        return uClassPointer;
+    }
 
 };
 

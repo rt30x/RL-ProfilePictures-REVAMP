@@ -1,9 +1,12 @@
 /*
 #############################################################################################
-# Rocket League SDK (RLSDK) Season 20 (v2.59) 10/14/2025 05:30PM
-# Generated with the CodeRedGenerator v1.1.5
+# Rocket League SDK (RLSDK) Season 22 (v2.67)
+# Generated with CodeRedGenerator v1.1.5 on 03/23/2026 06:35PM
 # ========================================================================================= #
 # File: GameDefines.hpp
+# ========================================================================================= #
+# Psyonix Build ID: 260316.80791.512269
+# Build Date: Mar 16 2026 23:04:23
 # ========================================================================================= #
 # Credits: ItsBranK, TheFeckless, SSLow
 # Links: www.github.com/CodeRedModding/CodeRed-Generator, discord.gg/d5ahhQmJbJ
@@ -21,6 +24,7 @@
 #include <vector>
 #include <string>
 #include <map>
+#include <unordered_map>
 
 /*
 # ========================================================================================= #
@@ -38,51 +42,52 @@ enum EStateFlags
 	STATE_HasLocals =						0x00000008,	// State has local variables.
 };
 
+// clang-format off
 // https://github.com/CodeRedModding/UnrealEngine3/blob/main/Development/Src/Core/Inc/UnStack.h#L60
 // Function Flags
 enum EFunctionFlags : uint64_t
 {
-	FUNC_None =								0x00000000,
-	FUNC_Final =							0x00000001,
-	FUNC_Defined =							0x00000002,
-	FUNC_Iterator =							0x00000004,
-	FUNC_Latent =							0x00000008,
-	FUNC_PreOperator =						0x00000010,
-	FUNC_Singular =							0x00000020,
-	FUNC_Net =								0x00000040,
-	FUNC_NetReliable =						0x00000080,
-	FUNC_Simulated =						0x00000100,
-	FUNC_Exec =								0x00000200,
-	FUNC_Native =							0x00000400,
-	FUNC_Event =							0x00000800,
-	FUNC_Operator =							0x00001000,
-	FUNC_Static =							0x00002000,
-	FUNC_NoExport =							0x00004000,
-	FUNC_OptionalParm =						0x00004000,
-	FUNC_Const =							0x00008000,
-	FUNC_Invariant =						0x00010000,
-	FUNC_Public =							0x00020000,
-	FUNC_Private =							0x00040000,
-	FUNC_Protected =						0x00080000,
-	FUNC_Delegate =							0x00100000,
-	FUNC_NetServer =						0x00200000,
-	FUNC_HasOutParms =						0x00400000,
-	FUNC_HasDefaults =						0x00800000,
-	FUNC_NetClient =						0x01000000,
-	FUNC_DLLImport =						0x02000000,
+	FUNC_None               = 0x00000000,	// No flags
+	FUNC_Final              = 0x00000001,	// Function is final (prebindable, non-overridable function).
+	FUNC_Defined            = 0x00000002,	// Function has been defined (not just declared).
+	FUNC_Iterator           = 0x00000004,	// Function is an iterator.
+	FUNC_Latent             = 0x00000008,	// Function is a latent state function.
+	FUNC_PreOperator        = 0x00000010,	// Unary operator is a prefix operator.
+	FUNC_Singular           = 0x00000020,   // Function cannot be reentered.
+	FUNC_Net                = 0x00000040,   // Function is network-replicated.
+	FUNC_NetReliable        = 0x00000080,   // Function should be sent reliably on the network.
+	FUNC_Simulated          = 0x00000100,	// Function executed on the client side.
+	FUNC_Exec               = 0x00000200,	// Executable from command line.
+	FUNC_Native             = 0x00000400,	// Native function.
+	FUNC_Event              = 0x00000800,   // Event function.
+	FUNC_Operator           = 0x00001000,   // Operator function.
+	FUNC_Static             = 0x00002000,   // Static function.
+	FUNC_HasOptionalParms   = 0x00004000,	// Function has optional parameters
+	FUNC_Const              = 0x00008000,   // Function doesn't modify this object.
+	FUNC_Invariant          = 0x00010000,   // Unused.
+	FUNC_Public             = 0x00020000,	// Function is accessible in all classes (if overridden, parameters much remain unchanged).
+	FUNC_Private            = 0x00040000,	// Function is accessible only in the class it is defined in (cannot be overriden, but function name may be reused in subclasses.  IOW: if overridden, parameters don't need to match, and Super.Func() cannot be accessed since it's private.)
+	FUNC_Protected          = 0x00080000,	// Function is accessible only in the class it is defined in and subclasses (if overridden, parameters much remain unchanged).
+	FUNC_Delegate           = 0x00100000,	// Function is actually a delegate.
+	FUNC_NetServer          = 0x00200000,	// Function is executed on servers (set by replication code if passes check)
+	FUNC_HasOutParms        = 0x00400000,	// function has out (pass by reference) parameters
+	FUNC_HasDefaults        = 0x00800000,	// function has structs that contain defaults
+	FUNC_NetClient          = 0x01000000,	// function is executed on clients
+	FUNC_DLLImport          = 0x02000000,	// function is imported from a DLL
 
-	FUNC_K2Call =							0x04000000,
-	FUNC_K2Override =						0x08000000,
-	FUNC_K2Pure =							0x10000000,
-	FUNC_EditorOnly =						0x20000000,
-	FUNC_Lambda =							0x40000000,
-	FUNC_NetValidate =						0x80000000,
+    FUNC_K2Call             = 0x04000000,
+    FUNC_K2Override         = 0x08000000,
+    FUNC_K2Pure             = 0x10000000,
+    FUNC_EditorOnly         = 0x20000000,
+    FUNC_Lambda             = 0x40000000,
+    FUNC_NetValidate        = 0x80000000,
 
-	FUNC_FuncInherit =						(FUNC_Exec | FUNC_Event),
-	FUNC_FuncOverrideMatch =				(FUNC_Exec | FUNC_Final | FUNC_Latent | FUNC_PreOperator | FUNC_Iterator | FUNC_Static | FUNC_Public | FUNC_Protected | FUNC_Const),
-	FUNC_NetFuncFlags =						(FUNC_Net | FUNC_NetReliable | FUNC_NetServer | FUNC_NetClient),
+	// Combinations of flags.
+	FUNC_FuncInherit        = FUNC_Exec | FUNC_Event,
+	FUNC_FuncOverrideMatch  = FUNC_Exec | FUNC_Final | FUNC_Latent | FUNC_PreOperator | FUNC_Iterator | FUNC_Static | FUNC_Public | FUNC_Protected | FUNC_Const,
+	FUNC_NetFuncFlags       = FUNC_Net | FUNC_NetReliable | FUNC_NetServer | FUNC_NetClient,
 
-	FUNC_AllFlags =							0xFFFFFFFF
+	FUNC_AllFlags           = 0xFFFFFFFF
 };
 
 // https://github.com/CodeRedModding/UnrealEngine3/blob/main/Development/Src/Core/Inc/UnObjBas.h#L238
@@ -139,7 +144,7 @@ enum EPropertyFlags : uint64_t
 // Object Flags
 enum EObjectFlags : uint64_t
 {
-	RF_NoFlags =							0x000000000000000,	// Object has no flags.
+	RF_NoFlags =							0x0000000000000000,	// Object has no flags.
 	RF_InSingularFunc =						0x0000000000000002,	// In a singular function.
 	RF_StateChanged =						0x0000000000000004,	// Object did a state change.
 	RF_DebugPostLoad =						0x0000000000000008,	// For debugging PostLoad calls.
@@ -331,9 +336,15 @@ enum EClassCastFlag : uint32_t
 # ========================================================================================= #
 */
 
-#define GMALLOC_OFFSET    static_cast<uintptr_t>(0x022A7D70)
-#define GNAMES_OFFSET     static_cast<uintptr_t>(0x023D6D80)
-#define GOBJECTS_OFFSET   static_cast<uintptr_t>(0x023D6DC8)
+#define BUILDDATE_OFFSET         static_cast<uintptr_t>(0x021C6F28)
+#define GPSYONIXBUILDID_OFFSET   static_cast<uintptr_t>(0x021C6F58)
+#define GMALLOC_OFFSET           static_cast<uintptr_t>(0x022D1D20)
+#define GNAMES_OFFSET            static_cast<uintptr_t>(0x02401648)
+#define GOBJECTS_OFFSET          static_cast<uintptr_t>(0x02401690)
+
+// Game Build Info
+#define GPSYONIXBUILDID_STRING "260316.80791.512269"
+#define BUILDDATE_STRING       "Mar 16 2026 23:04:23"
 
 // Process Event
 #define ProcessEvent_Pattern	(const uint8_t*)""
@@ -347,29 +358,29 @@ enum EClassCastFlag : uint32_t
 
 namespace StringUtils
 {
-    inline std::string ToString(const std::wstring& str)
-    {
-        if (str.empty())
+	inline std::string ToString(const std::wstring& str)
+	{
+		if (str.empty())
             return "";
-        int32_t size = WideCharToMultiByte(CP_UTF8, 0, str.data(), -1, nullptr, 0, nullptr, nullptr);
-        if (size <= 0)
+		int32_t size = WideCharToMultiByte(CP_UTF8, 0, str.data(), -1, nullptr, 0, nullptr, nullptr);
+		if (size <= 0)
             return "";
-        std::string returnStr(size - 1, 0);
-        WideCharToMultiByte(CP_UTF8, 0, str.data(), -1, const_cast<char*>(returnStr.data()), size, nullptr, nullptr);
-        return returnStr;
-    }
+		std::string returnStr(size - 1, 0);
+		WideCharToMultiByte(CP_UTF8, 0, str.data(), -1, const_cast<char*>(returnStr.data()), size, nullptr, nullptr);
+		return returnStr;
+	}
 
-    inline std::wstring ToWideString(const std::string& str)
-    {
-        if (str.empty())
+	inline std::wstring ToWideString(const std::string& str)
+	{
+		if (str.empty())
             return L"";
-        int32_t size = MultiByteToWideChar(CP_UTF8, 0, str.data(), -1, nullptr, 0);
-        if (size <= 0)
+		int32_t size = MultiByteToWideChar(CP_UTF8, 0, str.data(), -1, nullptr, 0);
+		if (size <= 0)
             return L"";
-        std::wstring returnStr(size - 1, 0);
-        MultiByteToWideChar(CP_UTF8, 0, str.data(), -1, const_cast<wchar_t*>(returnStr.data()), size);
-        return returnStr;
-    }
+		std::wstring returnStr(size - 1, 0);
+		MultiByteToWideChar(CP_UTF8, 0, str.data(), -1, const_cast<wchar_t*>(returnStr.data()), size);
+		return returnStr;
+	}
 }
 
 
@@ -726,6 +737,8 @@ public:
 
 extern class TArray<class FNameEntry*>* GNames;
 extern class TArray<class UObject*>* GObjects;
+extern wchar_t** GPsyonixBuildID;
+extern char** BuildDate;
 
 /*
 # ========================================================================================= #
@@ -736,10 +749,10 @@ extern class TArray<class UObject*>* GObjects;
 class FNameEntry
 {
 public:
-	uint64_t Flags; // 0x0000 (0x0008)
-	int32_t Index; // 0x0008 (0x0004)
-	uint8_t UnknownData00[0xC];// 0x000C (0x000C) DYNAMIC FIELD PADDING
-	wchar_t Name[0x400]; // 0x0018 (0x0002)
+	uint64_t Flags;                                   // 0x0000 (0x0008)
+	int32_t Index;                                    // 0x0008 (0x0004)
+	uint8_t UnknownData00[0xC];   // 0x000C (0x000C) DYNAMIC FIELD PADDING
+	wchar_t Name[0x400];                              // 0x0018 (0x0002)
 
 public:
 	FNameEntry() : Flags{ 0 }, Index{ -1 }, Name{ 0 }, UnknownData00{ 0 } {}
@@ -789,33 +802,23 @@ private:
 
 public:
 	FName() : FNameEntryId(-1), InstanceNumber(0) {}
-
 	FName(int32_t id) : FNameEntryId(id), InstanceNumber(0) {}
 
-	FName(const ElementPointer nameToFind) : FNameEntryId(-1), InstanceNumber(0)
-	{
-		static std::vector<int32_t> foundNames{};
+	FName(const ElementPointer nameToFind) : FNameEntryId(-1), InstanceNumber(0) {
+        static std::unordered_map<std::wstring, int32_t> s_foundNames{};
 
-		for (int32_t entryId : foundNames)
-		{
-			if (!Names()->at(entryId))
-				continue;
+        auto it = s_foundNames.find(nameToFind);
+        if (it != s_foundNames.end()) {
+            FNameEntryId = it->second;
+            return;
+        }
 
-			if (wcscmp(Names()->at(entryId)->Name, nameToFind) == 0)
-			{
-				FNameEntryId = entryId;
-				return;
-			}
-		}
-
-		for (int32_t i = 0; i < Names()->size(); ++i)
-		{
+		for (int32_t i = 0; i < Names()->size(); ++i) {
 			if (!Names()->at(i))
 				continue;
 
-			if (wcscmp(Names()->at(i)->Name, nameToFind) == 0)
-			{
-				foundNames.push_back(i);
+			if (wcscmp(Names()->at(i)->Name, nameToFind) == 0) {
+                s_foundNames[nameToFind] = i;
 				FNameEntryId = i;
 				return;
 			}
@@ -823,81 +826,82 @@ public:
 	}
 
 	FName(const FName& name) : FNameEntryId(name.FNameEntryId), InstanceNumber(name.InstanceNumber) {}
-
 	~FName() {}
 
 public:
-	static class TArray<class FNameEntry*>* Names()
-	{
+	static class TArray<class FNameEntry*>* Names() {
 		return reinterpret_cast<TArray<FNameEntry*>*>(GNames);
 	}
 
-	int32_t GetDisplayIndex() const
-	{
+	int32_t GetDisplayIndex() const {
 		return FNameEntryId;
 	}
 
-	const FNameEntry GetDisplayNameEntry() const
-	{
+	const FNameEntry GetDisplayNameEntry() const {
 		if (!IsValid())
 			return FNameEntry();
 
 		return *Names()->at(FNameEntryId);
 	}
 
-	FNameEntry* GetEntry()
-	{
+	FNameEntry* GetEntry() {
 		if (!IsValid())
 			return nullptr;
 
 		return Names()->at(FNameEntryId);
 	}
 
-	int32_t GetInstance() const
-	{
+	int32_t GetInstance() const {
 		return InstanceNumber;
 	}
 
-	void SetInstance(int32_t newNumber)
-	{
+	void SetInstance(int32_t newNumber) {
 		InstanceNumber = newNumber;
 	}
 
-	std::string ToString() const
-	{
+	std::string ToString() const {
 		if (!IsValid())
 			return "UnknownName";
 			
 		return GetDisplayNameEntry().ToString();
 	}
 
-	bool IsValid() const
-	{
+	bool IsValid() const {
 		return (FNameEntryId >= 0) && (FNameEntryId <= Names()->size());
 	}
 
-	static FName find(const std::string& str)
-	{
+	static FName find(const std::string& str) {
 		std::wstring wideStr = StringUtils::ToWideString(str);
 		return FName(wideStr.data());
 	}
 
 public:
-	FName& operator=(const FName& other)
-	{
+	FName& operator=(const FName& other) {
 		FNameEntryId = other.FNameEntryId;
 		InstanceNumber = other.InstanceNumber;
 		return *this;
 	}
 
-	bool operator==(const FName& other) const
-	{
+	bool operator==(const FName& other) const {
 		return ((FNameEntryId == other.FNameEntryId) && (InstanceNumber == other.InstanceNumber));
 	}
 
-	bool operator!=(const FName& other) const
-	{
+	bool operator!=(const FName& other) const {
 		return !(*this == other);
+	}
+};
+
+class FNameMemo {
+	FName fName;
+	bool  bCached;
+
+public:
+	FName get(const wchar_t *str) {
+		if (bCached)
+			return fName;
+		fName   = FName{str};
+		bCached = fName.GetDisplayIndex() != -1;
+		return fName;
 	}
 };
 

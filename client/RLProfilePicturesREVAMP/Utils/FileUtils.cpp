@@ -79,11 +79,11 @@ namespace RLProfilePicturesFileUtils {
     }
     
     std::filesystem::path GetTempAvatarPath(const std::string& idString) {
-        return GetTempDirectory() / RLProfilePicturesConstants::TEMP_AVATAR_PREFIX / (idString + ".png");
+        return GetTempDirectory() / ((RLProfilePicturesConstants::TEMP_AVATAR_PREFIX) + idString + ".png");
     }
     
     std::filesystem::path GetTempLocalAvatarPath(const std::string& idString) {
-        return GetTempDirectory() / RLProfilePicturesConstants::TEMP_LOCAL_PREFIX / (idString + ".png");
+        return GetTempDirectory() / ((RLProfilePicturesConstants::TEMP_LOCAL_PREFIX) + idString + ".png");
     }
     
     std::filesystem::path GetBrightenedLocalAvatarPath() {
